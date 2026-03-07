@@ -1,26 +1,38 @@
-from flask import Flask
+from flask import Flask,jsonify
 from flask_security import Security,SQLAlchemyUserDatastore
 from model import db,User,Role,user_datastore
 from config import config
-
+from flask_cors import CORS
+from flask_jwt_extended import JWTManager
 
 security=Security()
-
+jwt=JWTManager()
 def created_app():
     app=Flask(__name__)
+    CORS(app)
     app.config.from_object(config)
     db.init_app(app)
+    jwt.init_app(app)
 
 
     security=Security(app,user_datastore,register_blueprint=False)
    
 
-    from controller import auth
+    from controller import auth,admin,company
+    app.register_blueprint(company)
     app.register_blueprint(auth)
+    app.register_blueprint(admin)
     return app
 app=created_app()
 
+@jwt.invalid_token_loader
+def invalid_token_callback(error):
+    print(f"JWT Error: {error}") # This will print to your terminal
+    return jsonify({"msg": "Invalid token", "error": error}), 422
+
 with app.app_context():
+    
+   
     db.create_all()
     #check if the admin role is cretae or not and if it is not created create it
     user_datastore.find_or_create_role(name='Admin',description='The Super User of The Application Having All Access')
