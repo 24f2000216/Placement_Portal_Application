@@ -1,6 +1,5 @@
 <template >
-
-    <div v-if="current == 'Student' "  class="cards">
+    <div v-if="current == 'Student' && show == true"  class="cards">
         <div class="cards-left">
             <div class="card primary">
                 <div class="box">
@@ -51,7 +50,7 @@
             </div>
         </div>
 </div>
-<div v-if="current == 'Company'"  class="cards">
+<div v-if="current == 'Company'  && show == true"  class="cards">
         <div class="cards-left">
             <div class="card primary">
                 <div class="box">
@@ -80,27 +79,30 @@
        
     </div>
 
-<div v-if="current == 'Drve'" class="cards">
+<div v-if="current == 'Drive'  && show == true" class="cards">
         <div class="cards-left">
             <div class="card primary">
                 <div class="box">
-                    <p class="label">Total Student</p>
-                    <h2 class="box-1">{{ cards['Total Students'] }}</h2>
-                    <span class="box-2">Student Registered With Us</span>
+                    <p class="label">Total Placement Drive</p>
+                    <h2 class="box-1">{{ cards['Total Drives'] }}</h2>
+                    <span class="box-2">Total number of Drive  Created Till Now</span>
 
                 </div>
                 <div class="icon-box">
+                    <img src="/src/assets/icons/tv-minimal.svg">
+                    
                    
                 </div>
             </div>
 
             <div class="card warning">
                 <div class="box">
-                    <p class="label">Total Batches</p>
-                    <h2 class="box-1">{{ cards['Total Batches'] }}</h2>
-                    <span class="box-2">Current Different Batches</span>
+                    <p class="label">Different Job Drive</p>
+                    <h2 class="box-1">{{ cards['Job Types'] }}</h2>
+                    <span class="box-2">Drive's Having Different Job Types</span>
                 </div>
                 <div class="icon-box">
+                    <img src="/src/assets/icons/chart.svg">
                     
                 </div>
             </div>
@@ -110,22 +112,24 @@
 
             <div class="card success">
                 <div class="box">
-                    <p class="label">Female Student</p>
-                    <h2 class="box-1">{{ cards['Female Student'] }}</h2>
-                    <span class="box-2">Number of Female Student</span>
+                    <p class="label">Drive Created Today</p>
+                    <h2 class="box-1">{{ cards['Created Today'] }}</h2>
+                    <span class="box-2">Drive's That Are Created Today</span>
                 </div>
                 <div class="icon-box">
+                       <img src="/src/assets/icons/database.svg">
                    
                 </div>
             </div>
 
             <div class="card info">
                 <div class="box">
-                    <p class="label">Above 9 CGPA</p>
-                    <h2 class="box-1">{{ cards['Above 9 CGPS'] }}</h2>
-                    <span class="box-2">Topper Till Now</span>
+                    <p class="label">Required Higher CGPA</p>
+                    <h2 class="box-1">{{ cards['Higgher CGPA'] }}</h2>
+                    <span class="box-2">Placement Frive Required CGPA 9.0 or Above</span>
                 </div>
                 <div class="icon-box">
+                   <img src="/src/assets/icons/check-check.svg">
                    
                 </div>
             </div>
@@ -133,7 +137,7 @@
     </div>
 
 
-<div v-if="current == 'Application'" class="cards">
+<div v-if="current == 'Application'  && show == true" class="cards">
         <div class="cards-left">
             <div class="card primary">
                 <div class="box">
@@ -197,8 +201,14 @@ const props = defineProps({
         required: true
     }
 })
+const show=computed(() =>{
+    if(props.cards == 'undefined'){
+        return false;
+    }else{
+        return true;
+    }
+})
 
-console.log(props.current)
 </script>
 <style scoped>
 

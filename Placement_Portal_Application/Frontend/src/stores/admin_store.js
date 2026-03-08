@@ -11,7 +11,7 @@ const adminStore = defineStore('admin',() => {
     async function student(){
         try{
             const response = await adminservice.get_student();
-            console.log(response);
+           
             students_data.value=response.Students;
             base_card.value=response.Cards;
             
@@ -25,6 +25,8 @@ const adminStore = defineStore('admin',() => {
             companies_data.value=response.Companies;
            
             base_card.value=response.Cards;
+           
+
         }catch(error){
             console.log(error);
         }
@@ -32,8 +34,8 @@ const adminStore = defineStore('admin',() => {
     async function drive(){
         try{
             const response = await adminservice.get_placement();
-            drives_data.value=response.data.Placement;
-            base_card.value=response.data.Cards;
+            drives_data.value=response.Drive;
+            base_card.value=response.Cards;
         }catch(error){
             console.log(error);
         }
@@ -53,8 +55,6 @@ const adminStore = defineStore('admin',() => {
             if (response.status_code == 0){
                 if(role == 'Student'){
                 const data = await adminservice.get_student()
-                console.log('This is Data');
-                console.log(data);
                 students_data.value=data.Students;
                 base_card.value=data.Cards;
                
@@ -73,12 +73,11 @@ const adminStore = defineStore('admin',() => {
     
 
     }
-    async function verify(id){
+    async function verify(id,key){
         try{
-            console.log('It work');
-            console.log(id);
-            const response = await adminservice.verify_company(id);
-            if (response.status_code == 0){
+            console.log('in store ',id,key)
+            const response = await adminservice.verify(id,key);
+            if (response.status_code == 0 && key=='Company'){
                 const response = await adminservice.get_company()
             
                 companies_data.value=response.Companies;
@@ -90,8 +89,7 @@ const adminStore = defineStore('admin',() => {
         };
     async function search(role,key){
         try{
-            console.log('this is  store');
-            console.log(role,key);
+           
             const response = await adminservice.search(role,key);
             if (response.status_code == 0){
                 return response
@@ -111,7 +109,8 @@ const adminStore = defineStore('admin',() => {
         
         }catch(error){
             console.log(error)
-        }}
+        }};
+   
     return {students_data,verify,search,download,companies_data,block,drives_data,applications_data,base_card,application,student,company,drive}
 
 

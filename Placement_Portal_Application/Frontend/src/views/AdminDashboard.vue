@@ -1,10 +1,10 @@
 <template>
   <div class="body">
     <div class="sidebar">
-      <sidebar :info="sidebar_info" :current="current" @changemain="changemain" ></sidebar>
+      <sidebar :info="sidebar_info" :current="current" :user_name="user.name" :user_role="user.role" @changemain="changemain" ></sidebar>
     </div>
     <div class="navbar">
-      <Navbar @dosearch="search"></Navbar>
+      <Navbar :role="user.role" @dosearch="search"></Navbar>
     </div>
     <div class="basecard">
       <basecard :cards="base_card" :current="current"></basecard>
@@ -12,11 +12,11 @@
     <div class="container">
       <div class="main">
 
-        <defaultinfo :record="record" :record_for="current" @download="download" @openupper="openupper"  @block="block"></defaultinfo>
+        <defaultinfo :record="record" :record_for="current" @verify_drive="verify" @download="download" @openupper="openupper"  @block="block"></defaultinfo>
       </div>
     </div>
     <div v-if="upper"  class="form">
-      <Form :info="upper_info" :form="form" :upper="upper" @verify_company="verify_company" @removeupper="removeupper"></Form>
+      <Form :info="upper_info" :form="form" :upper="upper" @verify_company="verify" @removeupper="removeupper"></Form>
     </div>
 
   </div>
@@ -33,7 +33,7 @@ import { ref, reactive,watch, computed,onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import adminStore from '@/stores/admin_store.js'
 import useAuthStore from '@/stores/auth'
-import { formToJSON } from 'axios'
+
 const admin=adminStore();
 const router=useRouter();
 const auth=useAuthStore();
@@ -41,6 +41,7 @@ const current = ref('Student');
 const upper =ref(null);
 const upper_info=ref(null);
 const form=ref(true);
+const user = auth.user;
 const get_data = async (tab) => {
 
   if (tab == 'Student'){
@@ -62,6 +63,7 @@ const record = computed(() =>{
     return admin.students_data;
   
   }else if(current.value == 'Company'){
+    console.log(admin.companies_data)
     return admin.companies_data;
   }else if(current.value == 'Drive'){
     return admin.drives_data;
@@ -80,14 +82,15 @@ const sidebar_info = [
   },
   {
     name: "Student",
-    path: 'src/assets/icons/graduation-cap.svg'
+    path: 'src/assets/icons/graduation-cap.svg',
+    
   },
   {
     name: "Company",
     path: 'src/assets/icons/building-2.svg'
   },
   {
-    name: "Placement Drive",
+    name: "Drive",
     path: 'src/assets/icons/square-arrow-right-enter.svg'
   },
   {
@@ -111,38 +114,47 @@ function openupper(data){
   form.value=false;
   console.log(upper.value,upper_info.value)
 }
-async function verify_company(info){
-  
-  await admin.verify(info['id']);
-  info['Verified']=true;
-
-
+async function verify(info){
+  console.log(info)
+  await admin.verify(info['id'],info['key']);
+  if (info['id'] == 'Company'){
+    info['info']['Verified']=true;
+  }else{
+    info['info']['Approved']=true;
+    console.log('verify teh drive not the company')
+    record=admin.drives_data;
+  }
 }
+
+
+
+
 async function search(data){
-  console.log('this is data',data['role'],data['key']);
+ 
   const response=await admin.search(data['role'],data['key'])
-  console.log(response);
+
   if (response.status_code == 0){
     upper.value=data['role'];
     upper_info.value=response.data;
   }else{
-    console.log('not searc h shoule go here')
+   
     upper.value='search';
     upper_info.value={'message':'Not Found'}
   }
 
 }
+
 async function download(key){
   await admin.download(key);
 }
 async function block(data){
-  console.log(data)
+ 
   await admin.block(data.id,data.role);
 }
 onMounted( async () =>{
   try{
     const response=await get_data(current.value);
-  console.log('thisis the reposen i am gettign')
+  
   }catch(error){
     console.log(error)
   }

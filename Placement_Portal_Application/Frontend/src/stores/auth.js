@@ -27,9 +27,7 @@ const useAuthStore = defineStore('auth', () => {
       const response = await authservice.login(credentials);
       token.value=response.data.token;
       user.value=response.data.User;
-      console.log('login is working here');
-      console.log(response.data.token,response.data.User);
-      console.log(token.value,user.value);
+     
 
       //store credential in local storage
       localStorage.setItem('token',token.value);

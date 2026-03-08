@@ -3,8 +3,8 @@
   <main v-show="record_for == 'Drive'" class="main">
     <div class="table-head">
       <div class="control-left">
-        <h2 class="title">Student Records</h2>
-        <p class="subtitle">Manage student eligibility and portal access</p>
+        <h2 class="title">Placement Drives:</h2>
+        <p class="subtitle">Manage And Manintain the Placement Drive Data Here</p>
       </div>
       <div class="control-right">
         <button @click="$emit('create_drive')" class=" btn btn-download">
@@ -22,27 +22,30 @@
       <table class="table">
         <thead>
           <tr>
-            <th v-for="key in table_keys">{{ key }}</th>
+            <th v-for="key in table_keys" >
+              <span >{{ key }}</span>
+            </th>
 
 
           </tr>
         </thead>
         <tbody>
-          <tr v-for="student in record">
-            <td v-for="key_ in table_keys">
-              <div class="user-cell">
-                <span @click="$emit('openupper',{'info':student,'tab':record_for})" v-if="key_ == 'User Name'">
-                 <button class="pointer"> {{ student['User Name'] }}</button>
+          <tr v-for="Drive in record">
+            <td v-for="key_ in table_keys" >
+              <div  class="user-cell">
+                
+                <span @click="$emit('openupper',{'info':Drive,'tab':record_for})" v-if="key_ == 'Title'">
+                 <button class="pointer"> {{ Drive['Title'] }}</button>
                 </span>
                 <span v-else>
-                  
-                <span v-if="key_ != 'Action'">{{ student[key_] }}</span>
-                <span v-if="key_ == 'Action'">
+                
+                <span>
+                  {{ Drive[key_] }}
 
-                  <button v-if="student[key_] == false" class="block btn"
+                  <!-- <button v-if="Drive[key_] == false" class="block btn"
                     @click="$emit('block', { id: student['id'], role: record_for })">Block</button>
-                  <button v-if="student[key_] == true" class="unblock btn"
-                    @click="$emit('block', { id: student['id'], role: record_for })">UnBlock</button>
+                  <button v-if="Drive[key_] == true" class="unblock btn"
+                    @click="$emit('block', { id: student['id'], role: record_for })">UnBlock</button> -->
                 </span>
                 </span>
               </div>

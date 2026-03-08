@@ -1,10 +1,10 @@
 <template>
   <div class="body">
     <div class="sidebar">
-      <sidebar :info="sidebar_info" :current="current" @changemain="changemain" ></sidebar>
+      <sidebar :info="sidebar_info" :current="current" :user_name="user.name" :user_role="user.role" @changemain="changemain" ></sidebar>
     </div>
     <div class="navbar">
-      <Navbar @dosearch="search"></Navbar>
+      <Navbar :role="user.role" @dosearch="search"></Navbar>
     </div>
     <div  class="basecard">
       <basecard :cards="base_card" :current="current"></basecard>
@@ -34,7 +34,8 @@ import compnaystore from '@/stores/company_store'
 import {ref,watch,computed,onMounted} from 'vue'
 const auth=useAuthStore();
 const form=ref(false);
-const company=compnaystore;
+const company=compnaystore();
+const user=auth.user;
 const show= computed(() => {
   return company.base_card && 
         base_card !== 'undefined' && 
@@ -43,15 +44,18 @@ const show= computed(() => {
 const sidebar_info = [
   {
     name: "Dashboard",
-    path: 'src/assets/icons/layout-dashboard.svg'
+    path: 'src/assets/icons/layout-dashboard.svg',
+    key:'Dashboard'
   },
   {
     name: "Placement Drive",
-    path: 'src/assets/icons/graduation-cap.svg'
+    path: 'src/assets/icons/graduation-cap.svg',
+    key:'Drive'
   },
   {
     name: "Application",
-    path: 'src/assets/icons/building-2.svg'
+    path: 'src/assets/icons/building-2.svg',
+    key:'Application'
   }
  
 ];
@@ -60,13 +64,14 @@ const current = ref('Drive');
 const upper =ref(null);
 const upper_info=ref(null);
 const get_data = async (tab) => {
-
+  console.log('in get data methods',tab);
   if (tab == 'Dashboard'){
     await company.dashboard();
-  }else if(tab == 'Placement'){
-    await company.placement();
+  }else if(tab == 'Drive'){
+    console.log('got in drive')
+    await company.placement(user.id);
   }else{
-    await company.application;
+    await company.application();
 }}
 
 watch(current,(tab) => {
@@ -77,21 +82,22 @@ const record = computed(() =>{
   if(current.value  == 'Dashboard'){
     return company.dashboard;
   
-  }else if(current.value == 'Placement'){
+  }else if(current.value == 'Drive'){
     return company.drive_data;
   }else if(current.value == 'Application'){
     return company.application_data;
   }
 });
+
 const base_card = computed(() =>{
   return company.base_card;
 });
 function changemain(data) {
-  current.value = data.name;
+  current.value = data.key;
 }
 function removeupper(){
-  
   upper.value=null;
+  form.value=false;
 }
 function create_drive(){
     form.value=true;
@@ -104,11 +110,15 @@ function openupper(data){
 
 }
 async function search(data){
-  
-  const response=await company.search(data['role'],data['key'])
+  const response=await company.search(user,data['search_key'],data['key'])
   if (response.status_code == 0){
-    upper.value=data['role'];
+    console.log('in the start point')
+    console.log(response);
+    form.value=false;
+    upper.value=data['search_key'];
     upper_info.value=response.data;
+    console.log(form.value,upper.value,upper_info.value)
+  
   }else{
     upper.value='search';
     upper_info.value={'message':'Not Found'}
@@ -117,10 +127,11 @@ async function search(data){
 }
 
 async function download(key){
-  await company.download(key);
+  await company.download(auth.user.id,key);
 }
 onMounted( async () =>{
   try{
+    console.log('got the mount')
     const response=await get_data(current.value);
  
   }catch(error){

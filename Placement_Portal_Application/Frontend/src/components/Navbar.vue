@@ -10,9 +10,19 @@
     <div class="nav-right">
       <div class="nav-center">
       <div class="search">
-        <select v-model="search_key" class="select">
+        <select v-if="role == 'Admin'" v-model="search_key" class="select">
           <option value="Student">Student</option>
           <option vlaue="Company">Company</option>
+          <option value="Drive">Drive</option>
+          <option value="Application">Application</option>
+        </select>
+
+        <select v-if="role == 'Company'" v-model="search_key" class="select">
+          <option value="Drive">Drive</option>
+          <option value="Application">Application</option>
+        </select>
+
+        <select v-if="role == 'Studnet'" v-model="search_key" class="select">
           <option value="Drive">Drive</option>
           <option value="Application">Application</option>
         </select>
@@ -31,15 +41,21 @@
   </header>
 </template>
 <script setup>
-import {ref,defineEmits} from 'vue'
+import {ref,defineEmits,defineProps} from 'vue'
 const search_key=ref('');
 const search=ref('');
+const props=defineProps({
+  role:{
+    type:String,
+    required:true,
+  }
+})
 const emit = defineEmits(['dosearch']);
 
 
 function searching(){
   if(search){
-    emit('dosearch',{'role':search_key.value,"key":search.value})
+    emit('dosearch',{'search_key':search_key.value,"key":search.value})
   };
 }
 </script>

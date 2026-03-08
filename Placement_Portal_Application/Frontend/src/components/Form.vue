@@ -204,12 +204,129 @@
      
       <div v-if="info['Verified'] == false" class="form-actions">
        
-        <button type="button" @click="$emit('verify_company',info)" class="btn-primary">Verify</button>
+        <button type="button" @click="$emit('verify_company',{'info':info,'id':info['id'],key:'Company'})" class="btn-primary">Verify</button>
       </div>
     </form>
   </div>
 
-<div v-if="upper == 'search'  && fomr == false" class="form-container">
+
+<div v-if="upper == 'Drive'  && form == false" class="form-container">
+    <div class="form-header">
+     <div>
+       <h2>Placement Drive Details :</h2>
+      <p>Validate Provided Details </p>
+     </div>
+     <div>
+      <button class="close" @click="$emit('removeupper')">
+        <img src="/src/assets/icons/x.svg">
+      </button>
+     </div>
+    </div>
+
+    <form class="styled-form" >
+      <div class="form-group">
+        <label for="studentName">Title</label>
+        <input 
+          type="text" 
+          id="studentName" 
+          :placeholder='info["Title"]'
+          readonly
+        />
+      </div>
+      <div class="form-group">
+      <label for="studentName">Job Type</label>
+        <input 
+          type="text" 
+          id="studentName" 
+          :placeholder='info["Job Type"]'
+          readonly
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="cgpa">Location</label>
+        <input 
+          type="number" 
+          id="cgpa" 
+          step="0.01" 
+          :placeholder='info["Location"]'
+          readonly
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="cgpa">Eligibility CCGPA</label>
+        <input 
+          type="number" 
+          id="cgpa" 
+          step="0.01" 
+          :placeholder='info["Eligibility CGPA"]'
+          readonly
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="cgpa">Skill Required</label>
+        <input 
+          type="number" 
+          id="cgpa" 
+          step="0.01" 
+          :placeholder='info["Skill Required"]'
+          readonly=
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="cgpa">Salary</label>
+        <input 
+          type="number" 
+          id="cgpa" 
+          step="0.01" 
+          :placeholder='info["Salary"]'
+          readonly
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="cgpa">Created Data</label>
+        <input 
+          type="number" 
+          id="cgpa" 
+          step="0.01" 
+          :placeholder='info["Created Date"]'
+          readonly
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="cgpa">Deadline</label>
+        <input 
+          type="number" 
+          id="cgpa" 
+          step="0.01" 
+          :placeholder='info["Deadline"]'
+          readonly
+        />
+      </div>
+      <div class="form-group">
+        <label for="cgpa">Total Application</label>
+        <input 
+          type="number" 
+          id="cgpa" 
+          step="0.01" 
+          :placeholder='info["Total Application"]'
+          readonly
+        />
+      </div>
+
+  
+    </form>
+  </div>
+
+
+
+
+<div v-if="upper == 'search'  && form == false" class="form-container">
     <div class="form-header">
      <div>
        <h2>Not Found:</h2>
@@ -322,6 +439,8 @@
 <script setup>
 import { defineProps,defineEmits ,ref,reactive} from 'vue';
 import companystore from '@/stores/company_store';
+import useAuthStore from '@/stores/auth';
+const auth=useAuthStore();
 const company=companystore();
 const drive_data=reactive({
  Tittle:'',
@@ -332,6 +451,7 @@ const drive_data=reactive({
  Eligibility_CGPA:'',
  Skill_Required:'',
  Deadline:'',
+ company_id:auth.user.id,
 
 })
 
@@ -350,7 +470,11 @@ const prop = defineProps({
 const emit =defineEmits(['verify_company','removeupper']);
 
 async function create_drive(){
-  await company.make_drive(drive_data);
+  const response = await company.make_drive(drive_data);
+  console.log('tis is the form',response)
+  if (response['status_code'] == 0){
+    emit('removeupper');
+  }
 }
 
 
@@ -399,7 +523,7 @@ async function create_drive(){
   margin-top: 4px;
 }
 
-/* Grouping Logic */
+
 .form-group {
   margin: 20px;
   display: flex;
@@ -413,7 +537,7 @@ label {
   color: #475569;
 }
 
-/* Input & Select Styling */
+
 input, select {
   padding: 12px 16px;
   border-radius: 8px;
@@ -424,13 +548,13 @@ input, select {
   outline: none;
 }
 
-/* Focus State: The Blue Glow */
+
 input:focus, select:focus {
   border-color: #4f46e5;
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
 
-/* Buttons */
+
 .form-actions {
   display: flex;
   justify-content: flex-end;

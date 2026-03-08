@@ -34,8 +34,8 @@
         
         <img src="/src/assets/icons/circle-user.svg">
         <div class="user-info">
-          <p class="user-name">Admin</p>
-          <p class="user-role">Admin</p>
+          <p class="user-name">{{ user_name }}</p>
+          <p class="user-role">{{ user_role }}</p>
         </div>
       </div>
       <button class="logout-button">
@@ -51,6 +51,14 @@ const props = defineProps({
   info: {
     type: Array,
     required: true
+  },
+  user_name:{
+    type:String,
+    required:true
+  },
+  user_role:{
+    type:String,
+    required:true
   }
 
 });

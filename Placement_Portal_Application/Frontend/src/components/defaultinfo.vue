@@ -56,6 +56,8 @@
 
 
   <main v-show="record_for == 'Company'" class="main-viewport">
+  
+
     <div class="table-controls">
       <div class="control-left">
         <h2 class="section-title">Company Records</h2>
@@ -118,6 +120,90 @@
       </table>
     </div>
   </main>
+
+
+  <main v-for="(company,company_name) in record" v-show="record_for == 'Drive'" class="main-viewport">
+  
+
+    <div  class="table-controls">
+      <div class="control-left">
+        <h2 class="section-title">{{ company_name }} Records</h2>
+        <p class="section-subtitle">Manage Company eligibility and Analyze</p>
+      </div>
+      <div class="control-right">
+        <button @click="download_data()" class="btn-download">
+           <img src="/src/assets/icons/download.svg">
+          Export CSV
+        </button>
+      </div>
+    </div>
+    <div  class="table-container">
+      <table    class="student-table">
+        <thead>
+          <tr>
+            <th >Title</th>
+            <th>Job Type</th>
+            <th>Location</th>
+            <th>Salary</th>
+            <th>Skill Required</th>
+            <th>CGPA Required</th>
+            <th>Deadline</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr  v-for="drive in company ">
+            <td>
+              <div class="user-cell" >
+                <span :class="drive['Approved'] ? 'verified' :'unverified' ">{{ drive['Title'] }}</span>
+              </div>
+            </td>
+           
+            <td>
+              <div class="user-cell" >
+                {{ drive['Job Type'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell" >
+                {{ drive['Location'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell" >
+                {{ drive['Salary'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell" >
+                {{ drive['Skill Required'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell" >
+                {{ drive['Eligibility CGPA'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell" >
+                {{ drive['Deadline'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell" >
+               <span :class="drive['Approved']? 'none' : 'show'">
+                <button class="btn verify" @click="emit('verify_drive',{'info':drive,'id':drive['id'],key:'Drive'})">Verify</button></span>
+                <button class="btn view" @click="emit('openupper',{'info':drive,'tab':'Drive'})">View</button>
+               
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  
 </template>
 <script setup>
 import { defineProps,defineEmits, computed } from 'vue';
@@ -132,7 +218,7 @@ const props = defineProps({
   }
 
 });
-const emit= defineEmits(['block','openupper','download']);
+const emit= defineEmits(['block','openupper','download','verify_drive']);
 function download_data(){
   emit('download',props.record_for)
 }
@@ -211,6 +297,7 @@ const table_keys = computed(() => {
   overflow: hidden;
   /* Clips the corners of the table to match container radius */
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+  width:100%;
 }
 
 .student-table {
@@ -393,5 +480,24 @@ const table_keys = computed(() => {
   border: none;
   cursor: pointer;
 
+}
+.verify{
+  border: none;
+  transition: background-color 0.9s ease-out;
+  transition: transform 0.9s ease-out;
+}
+.view{
+  border:none;
+  transition: background-color 0.9s ease-out;
+  transition: transform 0.9s ease-out;
+}
+.verify:hover{
+  background-color: blue;
+  color: white;
+
+}
+.view:hover{
+  background-color: blue;
+  color: white;
 }
 </style>

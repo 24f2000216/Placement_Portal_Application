@@ -1,36 +1,43 @@
 import api from '/src/service/api.js'
 const companyservice={
     async dashboard(){
-        const response = await api.get('company/dashboard')
+        const response = await api.get(`company/${user_id}/placement`)
         return response.data;
     },
-    async placement(){
-        const response = await api.get('company/placement')
+    async placement(user_id){
+       
+        const response = await api.get(`company/${user_id}/placement`)
+       
         return response.data;
     },
     async application(){
-        const response = await api.get('company/application')
+        const response = await api.get(`company/${user_id}/placement`)
         return response.data;
     },
-    async search(role,key){
+    async search(user,search_key,key){
+       
         const response = await api.get('/company/search',{
             params:{
-                'role':role,
+                'user_id':user.id,
+                
+                'search_key':search_key,
                 'key':key
             }
         })
+        
         return response.data;
     },
-    async download(key){
-        const response = await api.get('/compnay/download',{
+    async download(user_id,key){
+        const response = await api.get('/company/download',{
             params:{
-                'role':key
+                'user_id':user_id,
+                'key':key
             }
         })
         const url = window.URL.createObjectURL(new Blob([response.data]))
         const link = document.createElement("a")
         link.href = url
-        link.setAttribute("download", `${role.toUpperCase()}_Report.csv`)
+        link.setAttribute("download", `${key.toUpperCase()}_Report.csv`)
         document.body.appendChild(link)
         link.click()
         link.remove()
@@ -46,8 +53,11 @@ const companyservice={
             'Job_Type':data.Job_Type,
             'Eligibility_CGPA':data.Eligibility_CGPA,
             'Skill_Required':data.Skill_Required,
-            "Deadline":data.Deadline
-        })
+            "Deadline":data.Deadline,
+            "Company_id":data.company_id,
+        });
+       
+        return response.data;
     }
 }
 export default companyservice
