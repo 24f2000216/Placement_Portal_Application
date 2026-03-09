@@ -12,11 +12,11 @@
     <div class="container">
       <div class="main">
 
-        <defaultinfo :record="record" :record_for="current" @verify_drive="verify" @download="download" @openupper="openupper"  @block="block"></defaultinfo>
+        <defaultinfo :record="record" :record_for="current" @reject_drive="rejected" @verify_drive="verify" @download="download" @openupper="openupper"  @block="block"></defaultinfo>
       </div>
     </div>
     <div v-if="upper"  class="form">
-      <Form :info="upper_info" :form="form" :upper="upper" @verify_company="verify" @removeupper="removeupper"></Form>
+      <Form :info="upper_info" :form="form" :upper="upper"  @verify_company="verify" @removeupper="removeupper"></Form>
     </div>
 
   </div>
@@ -92,10 +92,6 @@ const sidebar_info = [
   {
     name: "Drive",
     path: 'src/assets/icons/square-arrow-right-enter.svg'
-  },
-  {
-    name: "Application",
-    path: 'src/assets/icons/file-user.svg'
   }
 ];
 
@@ -115,14 +111,21 @@ function openupper(data){
   console.log(upper.value,upper_info.value)
 }
 async function verify(info){
-  console.log(info)
-  await admin.verify(info['id'],info['key']);
-  if (info['id'] == 'Company'){
+  console.log('verify function')
+ 
+  const response = await admin.verify(info['id'],info['key']);
+  console.log('this is the the final resposen i g ot in the verify fucntion',response)
+  if (response['status_code'] == 0 && info['key'] == 'Company'){
     info['info']['Verified']=true;
   }else{
-    info['info']['Approved']=true;
-    console.log('verify teh drive not the company')
-    record=admin.drives_data;
+    info['info']['Status']='accepted'
+  }
+}
+async function rejected(info){
+  const response =await admin.rejected(info['id'],'verify_drive');
+  console.log(response);
+  if (response['status_code'] == 0){
+    info['info']['Status']='rejected'
   }
 }
 
@@ -130,16 +133,18 @@ async function verify(info){
 
 
 async function search(data){
- 
-  const response=await admin.search(data['role'],data['key'])
-
+ console.log(data)
+  const response=await admin.search(data['search_key'],data['key'])
+  console.log(response)
   if (response.status_code == 0){
-    upper.value=data['role'];
+    upper.value=data['search_key'];
     upper_info.value=response.data;
+    form.value=false;
   }else{
-   
+    console.log('upper is going t o run')
     upper.value='search';
     upper_info.value={'message':'Not Found'}
+    form.value=false;
   }
 
 }

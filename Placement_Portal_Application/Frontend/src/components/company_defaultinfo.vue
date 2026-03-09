@@ -1,6 +1,5 @@
 <template>
-  
-  <main v-show="record_for == 'Drive'" class="main">
+  <main v-if="record_for == 'Drive' && !record.length">
     <div class="table-head">
       <div class="control-left">
         <h2 class="title">Placement Drives:</h2>
@@ -8,11 +7,28 @@
       </div>
       <div class="control-right">
         <button @click="$emit('create_drive')" class=" btn btn-download">
-           <img src="/src/assets/icons/layers-plus.svg">
+          <img src="/src/assets/icons/layers-plus.svg">
+          Create Drive
+        </button>
+
+      </div>
+    </div>
+
+  </main>
+
+  <main v-if="record_for == 'Drive' && record.length" class="main">
+    <div class="table-head">
+      <div class="control-left">
+        <h2 class="title">Placement Drives:</h2>
+        <p class="subtitle">Manage And Manintain the Placement Drive Data Here</p>
+      </div>
+      <div class="control-right">
+        <button @click="$emit('create_drive')" class=" btn btn-download">
+          <img src="/src/assets/icons/layers-plus.svg">
           Create Drive
         </button>
         <button @click="download_data()" class=" btn btn-download">
-           <img src="/src/assets/icons/download.svg">
+          <img src="/src/assets/icons/download.svg">
           Export CSV
         </button>
       </div>
@@ -22,101 +38,70 @@
       <table class="table">
         <thead>
           <tr>
-            <th v-for="key in table_keys" >
-              <span >{{ key }}</span>
-            </th>
-
-
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="Drive in record">
-            <td v-for="key_ in table_keys" >
-              <div  class="user-cell">
-                
-                <span @click="$emit('openupper',{'info':Drive,'tab':record_for})" v-if="key_ == 'Title'">
-                 <button class="pointer"> {{ Drive['Title'] }}</button>
-                </span>
-                <span v-else>
-                
-                <span>
-                  {{ Drive[key_] }}
-
-                  <!-- <button v-if="Drive[key_] == false" class="block btn"
-                    @click="$emit('block', { id: student['id'], role: record_for })">Block</button>
-                  <button v-if="Drive[key_] == true" class="unblock btn"
-                    @click="$emit('block', { id: student['id'], role: record_for })">UnBlock</button> -->
-                </span>
-                </span>
-              </div>
-
-              
-            </td>
-
-          </tr>
-
-
-        </tbody>
-      </table>
-    </div>
-  </main>
-
-
-  <main v-show="record_for == 'Application'" class="main">
-    <div class="table-head">
-      <div class="control-left">
-        <h2 class="title">Company Records</h2>
-        <p class="subtitle">Manage Company eligibility and Analyze</p>
-      </div>
-      <div class="control-right">
-        <button @click="download_data()" class="btn-download">
-           <img src="/src/assets/icons/download.svg">
-          Export CSV
-        </button>
-      </div>
-    </div>
-
-    <div class="table-body">
-      <table class="table">
-        <thead>
-          <tr>
-            <th v-for="key in table_keys">
-              <span v-show="key != 'Verified' && key != 'id'">{{ key }}</span>
-            </th>
-
+            <th>Title</th>
+            <th>Job Type</th>
+            <th>Location</th>
+            <th>Salary</th>
+            <th>Skill Required</th>
+            <th>CGPA Required</th>
+            <th>Deadline</th>
+            <th>Status</th>
 
           </tr>
         </thead>
         <tbody>
-          <tr v-for="company in record">
-            <td v-for="key_ in table_keys">
+          <tr v-for="drive in record">
+            <td>
               <div class="user-cell">
-                
-                <span v-show="key_ != 'Verified' && key_ != 'id'">
-                  <span @click="$emit('openupper',{'info':company,'tab':record_for})" class="verified pointer" v-if="key_ == 'Company Name' && company['Verified'] == 1">
 
-                    {{ company['Company Name'] }}
-                  </span>
-                  <span  @click="$emit('openupper',{'info':company,'tab':record_for})" class="unverified pointer" v-if="key_ == 'Company Name' && company['Verified'] == 0">
-
-                    {{ company['Company Name'] }}
-
-                  </span>
-
-                  <span v-if="key_ != 'Action' && key_ != 'Company Name'">{{ company[key_] }}</span>
-                  <span v-if="key_ == 'Action'">
-
-                    <button v-if="company[key_] == false" class="block btn"
-                      @click="$emit('block', { id: company['id'], role: record_for })">Block</button>
-                    <button v-if="company[key_] == true" class="unblock btn"
-                      @click="$emit('block', { id: company['id'], role: record_for })">UnBlock</button>
-                  </span>
+                <span @click="$emit('openupper', { 'info': drive, 'tab': record_for })">
+                  <button class="btn"> {{ drive['Title'] }}</button>
                 </span>
-
-
 
               </div>
             </td>
+            <td>
+              <div class="user-cell">
+                {{ drive['Job Type'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell">
+                {{ drive['Location'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell">
+                {{ drive['Salary'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell">
+                {{ drive['Skill Required'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell">
+                {{ drive['Eligibility CGPA'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell">
+                {{ drive['Deadline'] }}
+              </div>
+            </td>
+
+
+            <td>
+              <div class="user-cell">
+                <span class="status approved" v-if="drive['Status'] == 'accepted'">Approved</span>
+                <span class="status pending" v-if="drive['Status'] == 'pending'">Pending</span>
+                <span class="status rejected" v-if="drive['Status'] == 'rejected'">Rejected</span>
+
+              </div>
+            </td>
+
+
 
           </tr>
 
@@ -125,9 +110,109 @@
       </table>
     </div>
   </main>
+
+
+  <div v-for="(drive, drive_name) in record" :key="drive_name">
+    <main v-if="record_for == 'Application' && drive.length > 0" class="main">
+
+      <div class="table-head">
+        <div class="control-left">
+          <h2 class="title">{{ drive_name }} Application</h2>
+          <p class="subtitle">Manage Application</p>
+        </div>
+
+      </div>
+
+      <div class="table-body">
+        <table class="table">
+          <thead>
+            <tr>
+              <td>Name</td>
+              <td>Roll Number</td>
+              <td>Branch</td>
+              <td>Batch</td>
+              <td>Experience</td>
+              <td>CGPA</td>
+              <td>Contact</td>
+              <td>Action</td>
+
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="application in drive">
+              <td>
+                <div class="user-cell">
+                  {{ application['Student Name'] }}
+                </div>
+              </td>
+              <td>
+                <div class="user-cell">
+                  {{ application['Roll Number'] }}
+                </div>
+              </td>
+              <td>
+                <div class="user-cell">
+                  {{ application['Branch'] }}
+                </div>
+              </td>
+              <td>
+                <div class="user-cell">
+                  {{ application['Batch'] }}
+                </div>
+              </td>
+              <td>
+                <div class="user-cell">
+                  {{ application['Experience'] }}
+                </div>
+              </td>
+              <td>
+              
+                <div class="user-cell">
+                  {{ application['CGPA'] }}
+                </div>
+              </td>
+              <td>
+              
+                <div class="user-cell">
+                  {{ application['Contact'] }}
+                </div>
+              </td>
+              <td>
+                <div class="user-cell">
+                  <span v-if="application['Status'] == 'pending'">
+                    <button class="btn" @click="updatestatus(application['id'],'Shortlist')">
+                      Shortlist
+                    </button>
+                  </span>
+                  <span v-if="application['Status'] == 'shortlist'">
+                    <button class="btn" @click="updatestatus(application['id'],'Accepted')">
+                      Accepted
+                    </button>
+                  </span>
+                  <span v-if="application['Status'] != 'accepted'">
+                    <button class="btn" @click="updatestatus(application['id'],'reject')">Reject</button>
+
+                  </span>
+                 
+
+
+
+                </div>
+              </td>
+
+            </tr>
+
+
+          </tbody>
+        </table>
+        <hr>
+      </div>
+    </main>
+  </div>
+
 </template>
 <script setup>
-import { defineProps,defineEmits, computed } from 'vue';
+import { defineProps, defineEmits, computed } from 'vue';
 const props = defineProps({
   record: {
     type: Array,
@@ -139,9 +224,9 @@ const props = defineProps({
   }
 
 });
-const emit= defineEmits(['create_drive','openupper','download']);
-function download_data(){
-  emit('download',props.record_for)
+const emit = defineEmits(['create_drive', 'openupper', 'download','updateStatus']);
+function download_data() {
+  emit('download', props.record_for)
 }
 const table_keys = computed(() => {
   if (props.record && props.record.length > 0) {
@@ -149,8 +234,9 @@ const table_keys = computed(() => {
   }
   return [];
 })
-
-
+function updatestatus(id,key){
+  emit('updatestatus',{'id':id,'key':key})
+}
 </script>
 <style>
 .main {
@@ -164,6 +250,7 @@ const table_keys = computed(() => {
   justify-content: space-between;
   align-items: flex-end;
   margin-bottom: 24px;
+  background-color: red;
 
 }
 
@@ -207,16 +294,18 @@ const table_keys = computed(() => {
   top: 0;
   background-color: white;
   padding-bottom: 15px;
-  z-index:200;
+  z-index: 200;
 }
 
-.table-body{
+.table-body {
   background: white;
   border-radius: 16px;
   border: 1px solid #edf2f7;
   overflow: hidden;
   /* Clips the corners of the table to match container radius */
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+  min-height: 90vh;
+
 }
 
 .table {
@@ -237,6 +326,7 @@ const table_keys = computed(() => {
   color: #64748b;
   font-weight: 700;
   border-bottom: 1px solid #edf2f7;
+
 }
 
 .table td {
@@ -244,6 +334,7 @@ const table_keys = computed(() => {
   font-size: 0.9rem;
   color: #334155;
   border-bottom: 1px solid #f1f5f9;
+
 }
 
 
@@ -253,6 +344,7 @@ const table_keys = computed(() => {
   align-items: center;
   gap: 12px;
   font-weight: 500;
+  position: relative;
 }
 
 
@@ -278,13 +370,27 @@ const table_keys = computed(() => {
 
 }
 
+thead {
+  background-color: #f8fafc;
+  padding: 16px 24px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  font-weight: 700;
+  border-bottom: 1px solid #edf2f7;
+
+}
+
 .btn {
   height: 2rem;
-  width: 9rem;
+  width: 4rem;
   margin-left: 5px;
   padding: 5px;
   border-radius: 15%;
   cursor: pointer;
+  background-color: transparent;
+  border: none;
 
 }
 
@@ -313,48 +419,113 @@ const table_keys = computed(() => {
   box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
   transform: translateY(-2px);
 }
-.verified{
+
+.verified {
   position: relative;
 
 }
-.verified::before{
-  content:'';
+
+.verified::before {
+  content: '';
   position: absolute;
-  top:-15px;
-  left:-10px;
-  height:0.5rem;
-  width:0.5rem;
-  background-color:yellowgreen;
+  top: -15px;
+  left: -10px;
+  height: 0.5rem;
+  width: 0.5rem;
+  background-color: yellowgreen;
   border-radius: 50%;
-  
+
 }
 
-.unverified{
+.unverified {
   position: relative;
 
 }
-.unverified::before{
-  content:'';
+
+.unverified::before {
+  content: '';
   position: absolute;
-  top:-15px;
-  left:-10px;
-  height:0.5rem;
-  width:0.5rem;
+  top: -15px;
+  left: -10px;
+  height: 0.5rem;
+  width: 0.5rem;
   background-color: red;
   border-radius: 50%;
-  
+
 }
-.pointer{
+
+.pointer {
   background-color: transparent;
   border: none;
   cursor: pointer;
 
 }
-.control-right{
+
+.control-right {
   display: flex;
   align-items: center;
 
-  
+
 }
 
+.status {
+  background-color: red;
+  padding: 5px;
+  border-radius: 10px;
+  font-family: sans-serif;
+  font-size: small;
+  color: white;
+}
+
+.pending {
+  background-color: rgba(70, 70, 233, 0.509);
+
+}
+
+.approved {
+  background-color: rgb(178, 239, 86);
+}
+
+.rejected {
+  background-color: rgb(237, 144, 144)
+}
+
+.pdot::before {
+  content: '';
+  position: absolute;
+  height: 0.5rem;
+  width: 0.5rem;
+  top: -15px;
+  left: 0;
+  background-color: rgba(70, 70, 233, 0.509);
+  border-radius: 50%;
+
+
+}
+
+.adot::before {
+  content: '';
+  position: absolute;
+  height: 0.5rem;
+  width: 0.5rem;
+  top: -15px;
+  left: 0;
+  background-color: rgb(178, 239, 86);
+  border-radius: 50%;
+
+
+}
+
+.rdot::before {
+  content: '';
+  position: absolute;
+  height: 0.5rem;
+  width: 0.5rem;
+  top: -15px;
+  left: 0;
+  background-color: rgb(237, 144, 144);
+  border-radius: 50%;
+
+
+}
 </style>

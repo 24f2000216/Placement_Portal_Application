@@ -27,16 +27,24 @@ const adminservice = {
         return response.data;
     },
     async verify(id,key){
-       
-        const response = await api.patch(`admin/verify/${key}/${id}`);
+        console.log('in the service for now')
+        console.log('these ar teh variables i have for now',key,id)
+
+        console.log(id,key)
+        const response = await api.patch(`admin-verify/${key}/${id}`);
+        console.log(response.data)
         return response.data;
 
     },
-    async search(role,key){
+    async rejected(id,key){
+        const response=await api.patch(`/admin-verify/${key}/${id}`);
+        return response.data;
+    },
+    async search(search_key,key){
        
         const response = await api.get(`admin/search`,{
             params:{
-            'role':role,
+            'role':search_key,
             'key':key
     }});
         return response.data;

@@ -75,7 +75,7 @@ async function login(){
 
 }
 function reset(){
-  console.log('action is getting performed')
+  
   alert.status_code=ref(null);
   alert.message=ref(null);
   return;

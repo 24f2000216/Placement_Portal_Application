@@ -141,23 +141,25 @@
         <div class="cards-left">
             <div class="card primary">
                 <div class="box">
-                    <p class="label">Total Student</p>
+                    <p class="label">Total Application</p>
                     <h2 class="box-1">{{ cards['Total Students'] }}</h2>
-                    <span class="box-2">Student Registered With Us</span>
+                    <span class="box-2">Total Application Recived Till Now</span>
 
                 </div>
                 <div class="icon-box">
+                     <img src="/src/assets/icons/tv-minimal.svg">
                    
                 </div>
             </div>
 
             <div class="card warning">
                 <div class="box">
-                    <p class="label">Total Batches</p>
+                    <p class="label">Accepted Application</p>
                     <h2 class="box-1">{{ cards['Total Batches'] }}</h2>
-                    <span class="box-2">Current Different Batches</span>
+                    <span class="box-2">Total Number of Application Accepted Till Now</span>
                 </div>
                 <div class="icon-box">
+                      <img src="/src/assets/icons/chart.svg">
                    
                 </div>
             </div>
@@ -167,22 +169,24 @@
 
             <div class="card success">
                 <div class="box">
-                    <p class="label">Female Student</p>
+                    <p class="label">Rejected Application</p>
                     <h2 class="box-1">{{ cards['Female Student'] }}</h2>
-                    <span class="box-2">Number of Female Student</span>
+                    <span class="box-2">Total Number of Application Rejected Till Now</span>
                 </div>
                 <div class="icon-box">
+                     <img src="/src/assets/icons/database.svg">
                     
                 </div>
             </div>
 
             <div class="card info">
                 <div class="box">
-                    <p class="label">Above 9 CGPA</p>
+                    <p class="label">Pending Application</p>
                     <h2 class="box-1">{{ cards['Above 9 CGPS'] }}</h2>
-                    <span class="box-2">Topper Till Now</span>
+                    <span class="box-2">Total Number of Pending Application</span>
                 </div>
                 <div class="icon-box">
+                     <img src="/src/assets/icons/check-check.svg">
                    
                 </div>
             </div>

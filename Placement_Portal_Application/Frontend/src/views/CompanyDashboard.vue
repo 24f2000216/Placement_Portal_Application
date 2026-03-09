@@ -12,10 +12,10 @@
     <div class="container">
       <div class="main">
 
-        <companydefaultinfo :record="record || []"  :record_for="current" @create_drive="create_drive" @download="download" @openupper="openupper"  ></companydefaultinfo>
+        <companydefaultinfo :record="record || []"  :record_for="current" @updatestatus="updatestatus" @create_drive="create_drive" @download="download" @openupper="openupper"  ></companydefaultinfo>
       </div>
     </div>
-    <div v-if="upper"  class="form">
+    <div v-if="upper != null"  class="form">
       <Form :info="upper_info" :form="form" :upper="upper" @removeupper="removeupper"></Form>
     </div>
 
@@ -71,7 +71,7 @@ const get_data = async (tab) => {
     console.log('got in drive')
     await company.placement(user.id);
   }else{
-    await company.application();
+    await company.application(user.id);
 }}
 
 watch(current,(tab) => {
@@ -96,6 +96,7 @@ function changemain(data) {
   current.value = data.key;
 }
 function removeupper(){
+  console.log('remove upper is working')
   upper.value=null;
   form.value=false;
 }
@@ -104,6 +105,10 @@ function create_drive(){
     upper.value='Drive';
 
 }
+async function updatestatus(info){
+  await company.update_status(info['id'],info['key']);
+}
+
 function openupper(data){
   upper_info.value=data.info;
   upper.value=data.tab;

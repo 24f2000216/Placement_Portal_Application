@@ -1,6 +1,10 @@
 <template>
-  
-  <main v-show="record_for == 'Student'" class="main-viewport">
+   <main v-if="record_for == 'Student'  && !record.length">
+   <span class="section-title">Student Record</span><hr>
+   <span class="section-subtitle">No Student Registered Till now</span>
+
+  </main>
+  <main v-if="record_for == 'Student' && record.length" class="main-viewport">
     <div class="table-controls">
       <div class="control-left">
         <h2 class="section-title">Student Records</h2>
@@ -55,7 +59,9 @@
   </main>
 
 
-  <main v-show="record_for == 'Company'" class="main-viewport">
+
+  
+  <main v-if="record_for == 'Company'" class="main-viewport">
   
 
     <div class="table-controls">
@@ -122,7 +128,10 @@
   </main>
 
 
-  <main v-for="(company,company_name) in record" v-show="record_for == 'Drive'" class="main-viewport">
+
+ 
+
+  <main v-for="(company,company_name) in record" v-if="record_for == 'Drive' " class="main-viewport">
   
 
     <div  class="table-controls">
@@ -155,7 +164,11 @@
           <tr  v-for="drive in company ">
             <td>
               <div class="user-cell" >
-                <span :class="drive['Approved'] ? 'verified' :'unverified' ">{{ drive['Title'] }}</span>
+                <span >
+                  <button v-if="drive['Status']=='accepted'" class="btn adot" @click="emit('openupper',{'info':drive,'tab':'Drive'})">{{ drive['Title'] }}</button>
+                  <button v-if="drive['Status']=='rejected'" class="btn rdot" @click="emit('openupper',{'info':drive,'tab':'Drive'})">{{ drive['Title'] }}</button>
+                  <button v-if="drive['Status']=='pending'" class="btn pdot" @click="emit('openupper',{'info':drive,'tab':'Drive'})">{{ drive['Title'] }}</button>
+                </span>
               </div>
             </td>
            
@@ -191,9 +204,16 @@
             </td>
             <td>
               <div class="user-cell" >
-               <span :class="drive['Approved']? 'none' : 'show'">
-                <button class="btn verify" @click="emit('verify_drive',{'info':drive,'id':drive['id'],key:'Drive'})">Verify</button></span>
+               <span v-if="drive['Status'] == 'pending'">
+                <button class="btn verify" @click="emit('verify_drive',{'info':drive,'id':drive['id'],key:'verify_drive'})">Verify</button>
+                <button class="btn reject" @click="emit('reject_drive',{'info':drive,'id':drive['id'],key:'Rejected'})">Reject</button></span>
+              <span v-else>
                 <button class="btn view" @click="emit('openupper',{'info':drive,'tab':'Drive'})">View</button>
+
+              </span>
+                
+
+                
                
               </div>
             </td>
@@ -203,13 +223,14 @@
     </div>
   </main>
 
+
   
 </template>
 <script setup>
 import { defineProps,defineEmits, computed } from 'vue';
 const props = defineProps({
   record: {
-    type: Array,
+  
     required: true,
   },
   record_for: {
@@ -218,7 +239,7 @@ const props = defineProps({
   }
 
 });
-const emit= defineEmits(['block','openupper','download','verify_drive']);
+const emit= defineEmits(['block','openupper','download','verify_drive','reject_drive']);
 function download_data(){
   emit('download',props.record_for)
 }
@@ -417,6 +438,8 @@ const table_keys = computed(() => {
   width: 4rem;
   border-radius: 20%;
   cursor: pointer;
+  border: none;
+  background: transparent;
 }
 
 .block:hover {
@@ -491,13 +514,64 @@ const table_keys = computed(() => {
   transition: background-color 0.9s ease-out;
   transition: transform 0.9s ease-out;
 }
-.verify:hover{
-  background-color: blue;
+.view:hover{
+  background-color: rgb(101, 101, 224);
   color: white;
 
 }
-.view:hover{
-  background-color: blue;
+.verify:hover{
+  background-color: rgb(101, 101, 224);
+  color: white;
+
+}
+.reject:hover{
+  background-color: rgb(215, 119, 119);
   color: white;
 }
+.pdot::before{
+  content:'';
+  position: absolute;
+  height:0.5rem;
+  width:0.5rem;
+  top:-15px;
+  left:0;
+  background-color: rgba(70, 70, 233, 0.509);
+  border-radius: 50%;
+
+
+}
+.adot::before{
+  content:'';
+  position: absolute;
+  height:0.5rem;
+  width:0.5rem;
+  top:-15px;
+  left:0;
+  background-color: rgb(178, 239, 86);
+  border-radius: 50%;
+
+
+}
+.rdot{
+  position: relative;
+}
+.adot{
+  position:relative
+}
+.pdot{
+  position: relative;
+}
+.rdot::before{
+  content:'';
+  position: absolute;
+  height:0.5rem;
+  width:0.5rem;
+  top:-15px;
+  left:0;
+  background-color: rgb(237, 144, 144);
+  border-radius: 50%;
+
+
+}
+
 </style>

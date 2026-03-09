@@ -431,6 +431,7 @@
       <div class="form-actions">
        
         <button type="button" @click="create_drive()" class="btn-primary">Create</button>
+
       </div>
     </form>
   </div>
@@ -467,13 +468,15 @@ const prop = defineProps({
     required:true
   }
 })
-const emit =defineEmits(['verify_company','removeupper']);
+const emit =defineEmits(['verify_company','removeupper','create_drive']);
 
 async function create_drive(){
   const response = await company.make_drive(drive_data);
   console.log('tis is the form',response)
   if (response['status_code'] == 0){
+    const response =await company.placement(auth.user.id);
     emit('removeupper');
+    
   }
 }
 

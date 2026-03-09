@@ -43,8 +43,8 @@ const adminStore = defineStore('admin',() => {
     async function application(){
         try{
             const response = await adminservice.get_application();
-            applications_data.value=response.data.Application;
-            base_card.value=response.data.Cards;
+            applications_data.value=response.Application;
+            base_card.value=response.Cards;
         }catch(error){
             console.log(error);
         }
@@ -75,22 +75,48 @@ const adminStore = defineStore('admin',() => {
     }
     async function verify(id,key){
         try{
-            console.log('in store ',id,key)
+            console.log('i am in admin store noe insdide the fucntion')
+            console.log('these are teh parameter i haev for now',id,key)
             const response = await adminservice.verify(id,key);
+            console.log(response)
             if (response.status_code == 0 && key=='Company'){
-                const response = await adminservice.get_company()
+                console.log('get teh repsoen as status code 0')
+                const response_ = await adminservice.get_company()
             
-                companies_data.value=response.Companies;
+                companies_data.value=response_.Companies;
+                base_card.value=response_.Cards;
+                return {'status_code':0}
+            }else if(response.status_code == 0 && key =='verify_drive'){
+                const response = await adminservice.get_placement()
+                drives_data.value=response.Drive;
                 base_card.value=response.Cards;
+                return {'status_code':0}
+
             }
         }catch(error){
             console.log(error);
         }
         };
-    async function search(role,key){
+    async function rejected(id,key){
         try{
-           
-            const response = await adminservice.search(role,key);
+            const response=await adminservice.rejected(id,'Rejected');
+            if (response.status_code == 0 && key=='Drive'){
+                const response = await adminservice.get_placement()
+            
+                companies_data.value=response.Drives;
+                base_card.value=response.Cards;
+               
+            }
+            return {'status_code':0}
+        }catch(error){
+            console.log(error);
+        }
+    }
+    async function search(search_key,key){
+        try{
+           console.log('before search in searc')
+           console.log(search_key,key)
+            const response = await adminservice.search(search_key,key);
             if (response.status_code == 0){
                 return response
             }else{
@@ -111,7 +137,7 @@ const adminStore = defineStore('admin',() => {
             console.log(error)
         }};
    
-    return {students_data,verify,search,download,companies_data,block,drives_data,applications_data,base_card,application,student,company,drive}
+    return {students_data,verify,search,rejected,download,companies_data,block,drives_data,applications_data,base_card,application,student,company,drive}
 
 
 

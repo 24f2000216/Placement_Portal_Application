@@ -41,10 +41,12 @@ const companystore=defineStore('company',()=> {
 
         }
     }
-    async function application(){
+    async function application(user_id){
         try{
-            const response = await companyservice.application();
-            drive_data.value=response.Application;
+            console.log(user_id);
+            const response = await companyservice.application(user_id);
+            console.log(response)
+            application_data.value=response.Application;
             base_card.value=response.Cards;
         }catch(error){
             console.log(error);

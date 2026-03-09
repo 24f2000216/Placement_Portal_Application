@@ -1,7 +1,7 @@
 import api from '/src/service/api.js'
 const companyservice={
     async dashboard(){
-        const response = await api.get(`company/${user_id}/placement`)
+        const response = await api.get(`company/${user_id}/dashboard`)
         return response.data;
     },
     async placement(user_id){
@@ -10,8 +10,10 @@ const companyservice={
        
         return response.data;
     },
-    async application(){
-        const response = await api.get(`company/${user_id}/placement`)
+    async application(user_id){
+        const response = await api.get(`company/${user_id}/application`)
+        console.log('got data for company application')
+        console.log(response.data)
         return response.data;
     },
     async search(user,search_key,key){
