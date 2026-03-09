@@ -60,6 +60,10 @@ const companyservice={
         });
        
         return response.data;
+    },
+    async updatestatus(id,key,user_id){
+        const response = await api.post(`/company/update_status/${key}/${user_id}/${id}`)
+        return response.data;
     }
 }
 export default companyservice

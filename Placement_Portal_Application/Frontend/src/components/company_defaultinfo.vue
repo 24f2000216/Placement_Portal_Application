@@ -180,17 +180,17 @@
               <td>
                 <div class="user-cell">
                   <span v-if="application['Status'] == 'pending'">
-                    <button class="btn" @click="updatestatus(application['id'],'Shortlist')">
+                    <button class="btn" @click="updatestatus(application['id'],'Shortlist',application['Student_ID'])">
                       Shortlist
                     </button>
                   </span>
                   <span v-if="application['Status'] == 'shortlist'">
-                    <button class="btn" @click="updatestatus(application['id'],'Accepted')">
+                    <button class="btn" @click="updatestatus(application['id'],'Accepted',application['Student_ID'])">
                       Accepted
                     </button>
                   </span>
                   <span v-if="application['Status'] != 'accepted'">
-                    <button class="btn" @click="updatestatus(application['id'],'reject')">Reject</button>
+                    <button class="btn" @click="updatestatus(application['id'],'reject',application['Student_ID'])">Reject</button>
 
                   </span>
                  

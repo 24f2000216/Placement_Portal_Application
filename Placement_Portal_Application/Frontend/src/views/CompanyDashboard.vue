@@ -106,7 +106,7 @@ function create_drive(){
 
 }
 async function updatestatus(info){
-  await company.update_status(info['id'],info['key']);
+  await company.update_status(info['id'],info['key'],intfo['student_id']);
 }
 
 function openupper(data){

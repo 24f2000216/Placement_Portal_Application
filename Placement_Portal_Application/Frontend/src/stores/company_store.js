@@ -76,7 +76,15 @@ const companystore=defineStore('company',()=> {
 
 
     }
-    return {search,download,make_drive,placement,application,dashboard,base_card,drive_data,application_data}
+    async function updatestatus(id,key,user_id){
+        try{
+            const response=await companyservice.updatestatus(id,key,user_id)
+            console.log(response);
+        }catch(error){
+            console.log(error)
+        }
+    }
+    return {search,download,updatestatus,make_drive,placement,application,dashboard,base_card,drive_data,application_data}
 
 
 })
