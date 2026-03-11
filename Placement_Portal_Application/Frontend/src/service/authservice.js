@@ -14,9 +14,20 @@ const authservice = {
         return response;
 
     },
-    logout(){
-        const response = api.post('/logout')
-        return response;
+    async logout(user_id,role){
+        if(role =='Admin'){
+            const response = await api.get(`/admin/logout/${user_id}`)
+            return response.data
+
+        }else if(role == 'Company'){
+            const response = await api.get(`/company/logout/${user_id}`)
+            return response.data
+
+        }else{
+            const response = await api.get(`/student/logout/${user_id}`)
+            return response.data
+
+        }
     }
 };
 

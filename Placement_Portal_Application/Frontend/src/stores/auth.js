@@ -1,6 +1,7 @@
 import { reactive,ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 import  authservice from '@/service/authservice.js'
+import router from '@/router/index.js'
 
 const useAuthStore = defineStore('auth', () => {
   //satte variable fo teh auth 
@@ -55,10 +56,21 @@ const useAuthStore = defineStore('auth', () => {
     }
     
   };
-  function logout(id){
+  async function logout(user_id,role){
+    if(role =='Admin'){
+        const response = await authservice.logout(user_id)
+      
+    }else if(role == 'Company'){
+        const response = await authservice.logout(user_id)
+       
+    }else{
+        const response = await authservice.logout(user_id)
+      
+    }
     user.value=null;
     token.value=null;
     localStorage.removeItem('token');
+    router.push('/')
   }
   return {user,token,isAuthenticated,login,register,logout}
 

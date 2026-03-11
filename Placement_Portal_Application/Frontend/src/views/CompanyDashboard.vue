@@ -1,7 +1,7 @@
 <template>
   <div class="body">
     <div class="sidebar">
-      <sidebar :info="sidebar_info" :current="current" :user_name="user.name" :user_role="user.role" @changemain="changemain" ></sidebar>
+      <sidebar :info="sidebar_info" :current="current" :user_name="user.name" :user_role="user.role" @profile="profile" @changemain="changemain" ></sidebar>
     </div>
     <div class="navbar">
       <Navbar :role="user.role" @dosearch="search"></Navbar>
@@ -9,10 +9,14 @@
     <div  class="basecard">
       <basecard :cards="base_card" :current="current"></basecard>
     </div>
+    <div class="chart" v-if="current=='Dashboard'">
+          <chart :data="record" :role="role" ></chart>
+        </div>
     <div class="container">
       <div class="main">
-
-        <companydefaultinfo :record="record || []"  :record_for="current" @updatestatus="updatestatus" @create_drive="create_drive" @download="download" @openupper="openupper"  ></companydefaultinfo>
+          <div v-if="current!='Dashboard'">
+            <companydefaultinfo :record="record || []"  :record_for="current" @updatestatus="updatestatus" @create_drive="create_drive" @download="download" @openupper="openupper"  ></companydefaultinfo>
+          </div>
       </div>
     </div>
     <div v-if="upper != null"  class="form">
@@ -27,6 +31,7 @@
 import Sidebar from '@/components/sidebar.vue'
 import Navbar from '@/components/Navbar.vue'
 import basecard from '@/components/basecard.vue'
+import chart from '@/components/chart.vue'
 import companydefaultinfo from '@/components/company_defaultinfo.vue'
 import Form from '@/components/Form.vue'
 import useAuthStore from '@/stores/auth'
@@ -36,11 +41,7 @@ const auth=useAuthStore();
 const form=ref(false);
 const company=compnaystore();
 const user=auth.user;
-const show= computed(() => {
-  return company.base_card && 
-        base_card !== 'undefined' && 
-        Object.keys(base_card.value).length > 0;
-});
+const role=user.role;
 const sidebar_info = [
   {
     name: "Dashboard",
@@ -60,13 +61,13 @@ const sidebar_info = [
  
 ];
 
-const current = ref('Drive');
+const current = ref('Dashboard');
 const upper =ref(null);
 const upper_info=ref(null);
 const get_data = async (tab) => {
   console.log('in get data methods',tab);
   if (tab == 'Dashboard'){
-    await company.dashboard();
+    await company.dashboard(user.id);
   }else if(tab == 'Drive'){
     console.log('got in drive')
     await company.placement(user.id);
@@ -80,7 +81,7 @@ watch(current,(tab) => {
 });
 const record = computed(() =>{
   if(current.value  == 'Dashboard'){
-    return company.dashboard;
+    return company.dashboard_data;
   
   }else if(current.value == 'Drive'){
     return company.drive_data;
@@ -90,6 +91,7 @@ const record = computed(() =>{
 });
 
 const base_card = computed(() =>{
+  console.log('the problem might be here as the computed propty is going to be all around here')
   return company.base_card;
 });
 function changemain(data) {
@@ -105,8 +107,25 @@ function create_drive(){
     upper.value='Drive';
 
 }
+async function profile(){
+  upper_info.value = await company.profile(user.id);
+  form.value=false;
+  upper.value='company_profile';
+  
+}
 async function updatestatus(info){
-  await company.update_status(info['id'],info['key'],intfo['student_id']);
+  console.log('the respoen i am sending from the froentend')
+  console.log(info)
+  const response =await company.update_status(info['info']['id'],info['key']);
+  if (response['status_code'] == 0){
+    console.log('main chnage is going to happend here');
+    console.log(info);
+    info['info']['Status'] = info['key']
+    console.log(info)
+
+  }
+
+
 }
 
 function openupper(data){
@@ -209,6 +228,12 @@ justify-content: center;
 align-items: center;
 
 
+
+}
+.chart{
+  grid-column: 2/4;
+  grid-row: 2/4;
+  padding:20px;
 
 }
 </style>

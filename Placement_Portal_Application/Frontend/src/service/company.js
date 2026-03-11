@@ -1,6 +1,6 @@
 import api from '/src/service/api.js'
 const companyservice={
-    async dashboard(){
+    async dashboard(user_id){
         const response = await api.get(`company/${user_id}/dashboard`)
         return response.data;
     },
@@ -9,6 +9,11 @@ const companyservice={
         const response = await api.get(`company/${user_id}/placement`)
        
         return response.data;
+    },
+    async profile(user_id){
+        const response = await api.get(`company/profile/${user_id}`)
+        return response.data;
+
     },
     async application(user_id){
         const response = await api.get(`company/${user_id}/application`)
@@ -30,6 +35,9 @@ const companyservice={
         return response.data;
     },
     async download(user_id,key){
+        console.log('thisi shte user_id adn key fo the down for the company')
+        console.log(user_id,key)
+
         const response = await api.get('/company/download',{
             params:{
                 'user_id':user_id,
@@ -61,8 +69,10 @@ const companyservice={
        
         return response.data;
     },
-    async updatestatus(id,key,user_id){
-        const response = await api.post(`/company/update_status/${key}/${user_id}/${id}`)
+    async updatestatus(id,key){
+        console.log('this is for the reject i am sending request')
+        console.log('id',id,'key',key)
+        const response = await api.patch(`/company/update_status/${key}/${id}`)
         return response.data;
     }
 }

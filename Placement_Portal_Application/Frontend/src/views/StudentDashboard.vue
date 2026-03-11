@@ -1,21 +1,33 @@
 <template>
   <div class="body">
     <div class="sidebar">
-      <sidebar :info="sidebar_info" :current="current" :user_name="user.name" :user_role="user.role" @changemain="changemain" ></sidebar>
+      <sidebar :info="sidebar_info" :current="current" :user_name="user.name" :user_role="user.role" @profile="profile" @changemain="changemain" ></sidebar>
     </div>
     <div class="navbar">
       <Navbar :role="user.role" @dosearch="search"></Navbar>
     </div>
+    <div class="main">
+         <div  class="basecard">
+      <basecard :cards="base_card" :current="current"></basecard>
+    </div>
+      <div v-if="current == 'Dashboard'">
+        <chart :data="record" :role="role"></chart>
+      </div>
+   
+     <div class="container">
     
-    <div class="container">
       <div class="main">
-
+        <div v-if="current != 'Dashboard'">
+      
         <student_defaultinfo :record="record || []"  :record_for="current" @apply="apply" @download="download" @openupper="openupper"  ></student_defaultinfo>
       </div>
     </div>
+      </div>
+     </div>
     <div v-if="upper"  class="form">
       <Form :info="upper_info" :form="form" :upper="upper" @apply="apply" @removeupper="removeupper"></Form>
     </div>
+    
 
   </div>
 
@@ -26,6 +38,7 @@ import Sidebar from '@/components/sidebar.vue'
 import Navbar from '@/components/Navbar.vue'
 import basecard from '@/components/basecard.vue'
 import student_defaultinfo from '@/components/student_defaultinfo.vue'
+import chart from '@/components/chart.vue'
 import Form from '@/components/Form.vue'
 import useAuthStore from '@/stores/auth'
 import studentstore from '@/stores/student_store'
@@ -34,11 +47,8 @@ const auth=useAuthStore();
 const form=ref(false);
 const student=studentstore();
 const user=auth.user;
-const show= computed(() => {
-  return student.base_card && 
-        base_card !== 'undefined' && 
-        Object.keys(base_card.value).length > 0;
-});
+const role=user.role;
+
 const sidebar_info = [
   {
     name: "Dashboard",
@@ -48,24 +58,24 @@ const sidebar_info = [
   {
     name: "Placement Drive",
     path: 'src/assets/icons/graduation-cap.svg',
-    key:'Drive'
+    key:'drive'
   },
   {
     name: " My Application",
     path: 'src/assets/icons/building-2.svg',
-    key:'Application'
+    key:'application'
   }
  
 ];
 
-const current = ref('Drive');
+const current = ref('Dashboard');
 const upper =ref(null);
 const upper_info=ref(null);
 const get_data = async (tab) => {
  
   if (tab == 'Dashboard'){
-    await student.dashboard();
-  }else if(tab == 'Drive'){
+    await student.dashboard(user.id);
+  }else if(tab == 'drive'){
   
     await student.Drive(user.id);
   }else{
@@ -78,16 +88,18 @@ watch(current,(tab) => {
 });
 const record = computed(() =>{
   if(current.value  == 'Dashboard'){
-    return student.dashboard;
+    return student.dashboard_data;
   
-  }else if(current.value == 'Drive'){
+  }else if(current.value == 'drive'){
     return student.placement_data;
-  }else if(current.value == 'Application'){
+  }else if(current.value == 'application'){
     return student.application_data;
   }
 });
 
 const base_card = computed(() =>{
+  console.log('the problem might be here as the computed propty is going to be all around')
+  console.log(student.base_card)
   return student.base_card;
 });
 async function apply(id){
@@ -96,6 +108,8 @@ async function apply(id){
 
 }
 function changemain(data) {
+  console.log('this si hte  dat i am using in the studen tdashbaord')
+  console.log(data.key);
   current.value = data.key;
 }
 function removeupper(){
@@ -108,11 +122,19 @@ function openupper(data){
   upper.value=data.tab;
 
 }
+async function profile(){
+  upper_info.value=await student.profile(user.id)
+  form.value=false;
+  upper.value='student_profile'
+
+}
 async function search(data){
-  const response=await company.search(user,data['search_key'],data['key'])
+  const response=await student.search(user.id,data['key'])
+  console.log(response)
   if (response.status_code == 0){
+    console.log(data['search'])
     form.value=false;
-    upper.value=data['search_key'];
+    upper.value='Application';
     upper_info.value=response.data;
    
   }else{
@@ -123,7 +145,7 @@ async function search(data){
 }
 
 async function download(key){
-  await company.download(auth.user.id,key);
+  await student.download(auth.user.id,key);
 }
 onMounted( async () =>{
   try{
@@ -194,12 +216,16 @@ onMounted( async () =>{
 .form{
 grid-row: 2/4;
 grid-column: 2/4;
-z-index: 300;
+z-index: 10000;
 display: flex;
 justify-content: center;
-align-items: center;
 
 
+}
+.chart{
+  grid-column: 2/4;
+  grid-row: 2/4;
+  padding:20px;
 
 }
 </style>

@@ -6,6 +6,10 @@ const adminservice = {
        
         return response.data;
     },
+    async get_dashboard(){
+        const response=await api.get('/admin/Dashboard')
+        return response.data;
+    },
      async get_company(){
         const response = await api.get('/admin/Company')
        

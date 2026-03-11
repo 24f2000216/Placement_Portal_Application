@@ -1,10 +1,12 @@
 import { defineStore } from "pinia";
 import {ref} from 'vue'
 import companyservice from '/src/service/company.js'
+
 const companystore=defineStore('company',()=> {
     const drive_data=ref([]);
     const application_data=ref([]);
     const base_card=ref([]);
+    const dashboard_data=ref([]);
     //defin download,search,palcement,application,dashboard
     async function download(user_id,key){
         try{
@@ -24,6 +26,16 @@ const companystore=defineStore('company',()=> {
             }else{
                 return {'status_code':1};
             };
+        }catch(error){
+            console.log(error);
+        }
+    }
+    async function profile(user_id){
+        try{
+            const response = await companyservice.profile(user_id);
+            console.log(' i am in the profile sstore function')
+            console.log(response)
+            return response;
         }catch(error){
             console.log(error);
         }
@@ -53,11 +65,11 @@ const companystore=defineStore('company',()=> {
 
         }
     }
-    async function dashboard(){
+    async function dashboard(user_id){
         try{
-            const response = await companyservice.dashboard();
-            drive_data.value=response.Dashboard;
-            base_card.value=response.Cards;
+            const response = await companyservice.dashboard(user_id);
+            console.log(response);
+            dashboard_data.value=response;
         }catch(error){
             console.log(error);
 
@@ -76,15 +88,23 @@ const companystore=defineStore('company',()=> {
 
 
     }
-    async function updatestatus(id,key,user_id){
+    async function update_status(id,key){
         try{
-            const response=await companyservice.updatestatus(id,key,user_id)
-            console.log(response);
+            console.log('now i am in the store api call');
+            console.log('key',key,'id',id);
+            const response=await companyservice.updatestatus(id,key);
+            console.log('this si the resposen i am getting for update status')
+            console.log(response)
+            if (response['status_code'] == 0){
+                return response;
+                
+            }
+            
         }catch(error){
             console.log(error)
         }
     }
-    return {search,download,updatestatus,make_drive,placement,application,dashboard,base_card,drive_data,application_data}
+    return {search,download,dashboard_data,profile,update_status,make_drive,placement,application,dashboard,base_card,drive_data,application_data}
 
 
 })

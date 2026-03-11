@@ -74,6 +74,29 @@
                     <img src="/src/assets/icons/database.svg">
                 </div>
             </div>
+            <div class="card success">
+                <div class="box">
+                    <p class="label">Accepted Student</p>
+                    <h2 class="box-1">{{ cards['Accepted Student'] }}</h2>
+                    <span class="box-2">Accepted Student</span>
+                </div>
+                <div class="icon-box">
+                    <img src="/src/assets/icons/chart.svg">
+                    
+                </div>
+            </div>
+
+            <div class="card info">
+                <div class="box">
+                    <p class="label">Total Application</p>
+                    <h2 class="box-1">{{ cards['Total Application'] }}</h2>
+                    <span class="box-2">Total Number of Application Till now</span>
+                </div>
+                <div class="icon-box">
+                    <img src="/src/assets/icons/chart.svg">
+                    
+                </div>
+            </div>
 
         </div>
        
@@ -107,6 +130,8 @@
                 </div>
             </div>
 
+            
+
         </div>
         <div class="cards-right">
 
@@ -138,12 +163,13 @@
 
 
 <div v-if="current == 'Application'  && show == true" class="cards">
+  
         <div class="cards-left">
             <div class="card primary">
                 <div class="box">
-                    <p class="label">Total Application</p>
-                    <h2 class="box-1">{{ cards['Total Students'] }}</h2>
-                    <span class="box-2">Total Application Recived Till Now</span>
+                    <p class="label">Shortlisted Application</p>
+                    <h2 class="box-1">{{ cards['Shortlisted Application'] }}</h2>
+                    <span class="box-2">Total Application Shortlisted Till Now</span>
 
                 </div>
                 <div class="icon-box">
@@ -155,7 +181,7 @@
             <div class="card warning">
                 <div class="box">
                     <p class="label">Accepted Application</p>
-                    <h2 class="box-1">{{ cards['Total Batches'] }}</h2>
+                    <h2 class="box-1">{{ cards['Selected Application'] }}</h2>
                     <span class="box-2">Total Number of Application Accepted Till Now</span>
                 </div>
                 <div class="icon-box">
@@ -169,9 +195,9 @@
 
             <div class="card success">
                 <div class="box">
-                    <p class="label">Rejected Application</p>
-                    <h2 class="box-1">{{ cards['Female Student'] }}</h2>
-                    <span class="box-2">Total Number of Application Rejected Till Now</span>
+                    <p class="label">Pending Application</p>
+                    <h2 class="box-1">{{ cards['Pending Application'] }}</h2>
+                    <span class="box-2">Total Number of Application Pending Till Now</span>
                 </div>
                 <div class="icon-box">
                      <img src="/src/assets/icons/database.svg">
@@ -181,9 +207,66 @@
 
             <div class="card info">
                 <div class="box">
-                    <p class="label">Pending Application</p>
-                    <h2 class="box-1">{{ cards['Above 9 CGPS'] }}</h2>
-                    <span class="box-2">Total Number of Pending Application</span>
+                    <p class="label">Rejected Application</p>
+                    <h2 class="box-1">{{ cards['Rejected Application'] }}</h2>
+                    <span class="box-2">Total Number of Rejected Application</span>
+                </div>
+                <div class="icon-box">
+                     <img src="/src/assets/icons/check-check.svg">
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div v-if="(current == 'application' || current == 'drive' ) && show == true" class="cards">
+  
+        <div class="cards-left">
+            <div class="card primary">
+                <div class="box">
+                    <p class="label">Total Companies</p>
+                    <h2 class="box-1">{{ cards['Total Companies'] }}</h2>
+                    <span class="box-2">Total Companies Connented With Us</span>
+
+                </div>
+                <div class="icon-box">
+                     <img src="/src/assets/icons/tv-minimal.svg">
+                   
+                </div>
+            </div>
+
+            <div class="card warning">
+                <div class="box">
+                    <p class="label">Total Placement Drive</p>
+                    <h2 class="box-1">{{ cards['Total Drive'] }}</h2>
+                    <span class="box-2">Total Placement Drive</span>
+                </div>
+                <div class="icon-box">
+                      <img src="/src/assets/icons/chart.svg">
+                   
+                </div>
+            </div>
+
+        </div>
+        <div class="cards-right">
+
+            <div class="card success">
+                <div class="box">
+                    <p class="label">Your Branch</p>
+                    <h2 class="box-1">{{ cards['Branch'] }}</h2>
+                    <span class="box-2">Your Branch Mentioned Here</span>
+                </div>
+                <div class="icon-box">
+                     <img src="/src/assets/icons/database.svg">
+                    
+                </div>
+            </div>
+
+            <div class="card info">
+                <div class="box">
+                    <p class="label">Your CGPA</p>
+                    <h2 class="box-1">{{ cards['CGPA'] }}</h2>
+                    <span class="box-2">You Scored CGPA</span>
                 </div>
                 <div class="icon-box">
                      <img src="/src/assets/icons/check-check.svg">
@@ -206,7 +289,7 @@ const props = defineProps({
     }
 })
 const show=computed(() =>{
-    if(props.cards == 'undefined'){
+    if(props.cards == undefined){
         return false;
     }else{
         return true;

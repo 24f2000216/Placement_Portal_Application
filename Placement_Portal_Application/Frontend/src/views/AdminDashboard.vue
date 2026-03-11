@@ -6,13 +6,18 @@
     <div class="navbar">
       <Navbar :role="user.role" @dosearch="search"></Navbar>
     </div>
-    <div class="basecard">
+    <div  class="basecard">
       <basecard :cards="base_card" :current="current"></basecard>
     </div>
+    <div class="chart" v-if="current=='Dashboard'">
+          <chart :data="record" :role="role" ></chart>
+        </div>
     <div class="container">
+      
       <div class="main">
-
-        <defaultinfo :record="record" :record_for="current" @reject_drive="rejected" @verify_drive="verify" @download="download" @openupper="openupper"  @block="block"></defaultinfo>
+        <div v-if="current != 'Dashboard'">
+          <defaultinfo :record="record" :record_for="current" @reject_drive="rejected" @verify_drive="verify" @download="download" @openupper="openupper"  @block="block"></defaultinfo>
+        </div>
       </div>
     </div>
     <div v-if="upper"  class="form">
@@ -27,6 +32,7 @@ import Sidebar from '@/components/sidebar.vue'
 import Navbar from '@/components/Navbar.vue'
 import basecard from '@/components/basecard.vue'
 import defaultinfo from '@/components/defaultinfo.vue'
+import chart from '@/components/chart.vue'
 import Form from '@/components/Form.vue'
 
 import { ref, reactive,watch, computed,onMounted } from 'vue'
@@ -37,16 +43,20 @@ import useAuthStore from '@/stores/auth'
 const admin=adminStore();
 const router=useRouter();
 const auth=useAuthStore();
-const current = ref('Student');
+const current = ref('Dashboard');
 const upper =ref(null);
 const upper_info=ref(null);
 const form=ref(true);
 const user = auth.user;
+const role=user.role;
 const get_data = async (tab) => {
 
   if (tab == 'Student'){
     await admin.student();
-  }else if(tab == 'Company'){
+  }else if(tab == 'Dashboard'){
+    await admin.dashboard()
+
+  } else if(tab == 'Company'){
     await admin.company();
   }else if(tab == 'Drive'){
     await admin.drive();
@@ -62,6 +72,9 @@ const record = computed(() =>{
   if(current.value  == 'Student'){
     return admin.students_data;
   
+  }else if(current.value == 'Dashboard'){
+    return admin.dashboard_data;
+
   }else if(current.value == 'Company'){
     console.log(admin.companies_data)
     return admin.companies_data;
@@ -228,6 +241,12 @@ justify-content: center;
 align-items: center;
 
 
+
+}
+.chart{
+  grid-column: 2/4;
+  grid-row: 2/4;
+  padding:20px;
 
 }
 </style>

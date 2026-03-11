@@ -23,11 +23,11 @@
         <p class="subtitle">Manage And Manintain the Placement Drive Data Here</p>
       </div>
       <div class="control-right">
-        <button @click="$emit('create_drive')" class=" btn btn-download">
+        <button @click="$emit('create_drive')" class="  btn-download">
           <img src="/src/assets/icons/layers-plus.svg">
           Create Drive
         </button>
-        <button @click="download_data()" class=" btn btn-download">
+        <button @click="download_data()" class=" btn-download">
           <img src="/src/assets/icons/download.svg">
           Export CSV
         </button>
@@ -112,14 +112,24 @@
   </main>
 
 
-  <div v-for="(drive, drive_name) in record" :key="drive_name">
-    <main v-if="record_for == 'Application' && drive.length > 0" class="main">
+  <div v-for="drive in record">
+
+    <main v-if="record_for == 'Application' && drive['applications'].length > 0" class="main">
 
       <div class="table-head">
         <div class="control-left">
-          <h2 class="title">{{ drive_name }} Application</h2>
+          <h2 class="title">{{ drive['name'] }} Application</h2>
           <p class="subtitle">Manage Application</p>
         </div>
+          
+        <div class="control-right">
+       
+        <button @click="download_data()" class=" btn-download">
+          <img src="/src/assets/icons/download.svg">
+          Export CSV
+        </button>
+      
+    </div>
 
       </div>
 
@@ -139,7 +149,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr v-for="application in drive">
+            <tr v-for="application in drive['applications']">
               <td>
                 <div class="user-cell">
                   {{ application['Student Name'] }}
@@ -179,18 +189,24 @@
               </td>
               <td>
                 <div class="user-cell">
-                  <span v-if="application['Status'] == 'pending'">
-                    <button class="btn" @click="updatestatus(application['id'],'Shortlist',application['Student_ID'])">
+                  <span v-if="application['Status'] == 'pending' ">
+                    <button class="btn pending_" @click="updatestatus(application,'shortlist')">
                       Shortlist
                     </button>
                   </span>
                   <span v-if="application['Status'] == 'shortlist'">
-                    <button class="btn" @click="updatestatus(application['id'],'Accepted',application['Student_ID'])">
+                    <button class="btn shortlist" @click="updatestatus(application,'accepted')">
                       Accepted
                     </button>
                   </span>
-                  <span v-if="application['Status'] != 'accepted'">
-                    <button class="btn" @click="updatestatus(application['id'],'reject',application['Student_ID'])">Reject</button>
+                  <span class="accepted" v-if="application['Status'] == 'accepted'">
+                    Accepted
+                  </span>
+                  <span class="rejected" v-if="application['Status'] == 'reject'">
+                    Rejected
+                  </span>
+                  <span v-if="application['Status'] != 'accepted' && application['Status'] != 'reject'">
+                    <button class="btn rejected_" @click="updatestatus(application,'reject')">Reject</button>
 
                   </span>
                  
@@ -224,7 +240,7 @@ const props = defineProps({
   }
 
 });
-const emit = defineEmits(['create_drive', 'openupper', 'download','updateStatus']);
+const emit = defineEmits(['create_drive', 'openupper', 'download','updatestatus']);
 function download_data() {
   emit('download', props.record_for)
 }
@@ -234,8 +250,8 @@ const table_keys = computed(() => {
   }
   return [];
 })
-function updatestatus(id,key){
-  emit('updatestatus',{'id':id,'key':key})
+function updatestatus(application,key){
+  emit('updatestatus',{'info':application,'key':key})
 }
 </script>
 <style>
@@ -280,6 +296,8 @@ function updatestatus(id,key){
   color: #475569;
   cursor: pointer;
   transition: all 0.2s;
+  width: 8rem;
+  margin-left: 3px;;
 }
 
 .btn-download:hover {
@@ -302,7 +320,7 @@ function updatestatus(id,key){
   border-radius: 16px;
   border: 1px solid #edf2f7;
   overflow: hidden;
-  /* Clips the corners of the table to match container radius */
+ 
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
   min-height: 90vh;
 
@@ -396,25 +414,22 @@ thead {
 
 .block:hover {
   background-color: #dc2626;
-  /* Turn solid red */
+  
   color: white;
   box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
   transform: translateY(-2px);
-  /* Slight lift effect */
+  
 
 }
 
 .unblock {
   background-color: #f0fdf4;
-  /* Light green */
   color: #16a34a;
-  /* Dark green text */
   border: 1px solid #bbf7d0;
 }
 
 .unblock:hover {
   background-color: #16a34a;
-  /* Turn solid green */
   color: white;
   box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
   transform: translateY(-2px);
@@ -478,6 +493,7 @@ thead {
 }
 
 .pending {
+ 
   background-color: rgba(70, 70, 233, 0.509);
 
 }
@@ -527,5 +543,46 @@ thead {
   border-radius: 50%;
 
 
+}
+.pending_{
+  background-color: rgba(70, 70, 233, 0.509);
+  padding:5px;
+  border-radius: 10px;
+  font-family: monospace;
+  color: white;
+}
+.pending_:hover{
+  background-color: rgba(70, 70, 233, 0.623);
+  transform: scale(1.01);
+
+}
+.shortlist{
+  background-color: rgb(178, 239, 86);
+  padding:5px;
+  border-radius: 10px;
+  font-family: monospace;
+  color: white;
+  
+}
+.accepted{
+  background-color: rgb(50, 190, 85);
+  padding:5px;
+  border-radius: 10px;
+  font-family: monospace;
+  color: white;
+}
+.rejected{
+  padding:5px;
+  border-radius: 10px;
+  font-family: monospace;
+  color: white;
+
+}
+.rejected_{
+  background-color: rgb(237, 144, 144);
+  padding:5px;
+  border-radius: 10px;
+  font-family: monospace;
+  color: white;
 }
 </style>

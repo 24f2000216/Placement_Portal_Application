@@ -131,7 +131,8 @@
 
  
 
-  <main v-for="(company,company_name) in record" v-if="record_for == 'Drive' " class="main-viewport">
+ <div v-for="(company,company_name) in record" >
+   <main v-if="record_for == 'Drive' && company.length >0" class="main-viewport">
   
 
     <div  class="table-controls">
@@ -222,6 +223,7 @@
       </table>
     </div>
   </main>
+ </div>
 
 
   
@@ -255,11 +257,10 @@ const table_keys = computed(() => {
 <style>
 .main-viewport {
   padding: 0;
-  /* Let the container handle outer padding */
   padding-left: 15px;
 }
 
-/* Header Controls */
+
 .table-controls {
   display: flex;
   justify-content: space-between;
@@ -281,7 +282,7 @@ const table_keys = computed(() => {
   margin-top: 4px;
 }
 
-/* Download Button Styling */
+
 .btn-download {
   display: flex;
   align-items: center;
@@ -302,7 +303,7 @@ const table_keys = computed(() => {
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-/* Table Design */
+
 .table-controls {
   position: sticky;
   top: 0;
@@ -316,7 +317,6 @@ const table_keys = computed(() => {
   border-radius: 16px;
   border: 1px solid #edf2f7;
   overflow: hidden;
-  /* Clips the corners of the table to match container radius */
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
   width:100%;
 }
@@ -350,7 +350,7 @@ const table_keys = computed(() => {
 
 
 
-/* Visual Components inside Table */
+
 .user-cell {
   display: flex;
   align-items: center;
@@ -376,11 +376,10 @@ const table_keys = computed(() => {
   padding: 4px 8px;
   border-radius: 6px;
   font-family: 'Courier New', Courier, monospace;
-  /* Monospace for alignment */
   font-weight: 600;
 }
 
-/* Status Badges */
+
 .badge {
   padding: 4px 10px;
   border-radius: 20px;
@@ -398,7 +397,6 @@ const table_keys = computed(() => {
   color: #991b1b;
 }
 
-/* Action Buttons */
 .btn-block {
   background: none;
   border: 1px solid #fee2e2;
@@ -414,7 +412,6 @@ const table_keys = computed(() => {
   background: #fef2f2;
 }
 
-/* Utility Classes */
 .text-right {
   text-align: right;
 }
@@ -426,9 +423,7 @@ const table_keys = computed(() => {
 
 .block {
   background-color: #fee2e2;
-  /* Light red */
   color: #dc2626;
-  /* Dark red text */
   border: 1px solid #fecaca;
 
 }
@@ -444,25 +439,21 @@ const table_keys = computed(() => {
 
 .block:hover {
   background-color: #dc2626;
-  /* Turn solid red */
   color: white;
   box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
   transform: translateY(-2px);
-  /* Slight lift effect */
+
 
 }
 
 .unblock {
   background-color: #f0fdf4;
-  /* Light green */
   color: #16a34a;
-  /* Dark green text */
   border: 1px solid #bbf7d0;
 }
 
 .unblock:hover {
   background-color: #16a34a;
-  /* Turn solid green */
   color: white;
   box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
   transform: translateY(-2px);

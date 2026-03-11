@@ -23,7 +23,6 @@
         </select>
 
         <select v-if="role == 'Studnet'" v-model="search_key" class="select">
-          <option value="Drive">Drive</option>
           <option value="Application">Application</option>
         </select>
         
@@ -74,7 +73,7 @@ function searching(){
   margin-bottom: 10px;;
 }
 
-/* Left Section */
+
 .page-title {
   font-size: 1.5rem;
   font-weight: 700;

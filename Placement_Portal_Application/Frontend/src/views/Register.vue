@@ -245,8 +245,6 @@ const student_register_form = reactive({
 });
 
 const nextstep = () => {
-  //for step 0 name,gender,dob,contact
-
 
   if (step.value < 4) {
     step.value++;
@@ -325,8 +323,6 @@ function reset(){
   justify-content: space-around;
   align-items: center;
   position:relative;
-  
-  /* Pro Tip: Using a softer gradient than pure black/white */
   background: linear-gradient(to bottom, #1e293b 50%, #f1f5f9 50%);
 }
 
@@ -334,21 +330,18 @@ function reset(){
   height: 500px;
   width: 850px;
   display: flex;
-  /* Splits left and right */
   background-color: white;
   border-radius: 15px;
   overflow: hidden;
-  /* The "Good" Box Shadow: soft and realistic */
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
 }
 
 
 
 
-/* RIGHT SIDE - Form */
+
 .card {
   flex: 1;
-  /* Takes 50% */
   padding: 50px;
   display: flex;
   flex-direction: column;
@@ -438,11 +431,9 @@ form {
 
   display: flex;
   justify-content: space-between;
-  /* Pushes Back to left, others to right */
   align-items: center;
 
   position: relative;
-  /* Necessary for your progress bar position */
 }
 
 .right-btn {

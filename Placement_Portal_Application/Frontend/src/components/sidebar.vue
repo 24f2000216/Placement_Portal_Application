@@ -34,19 +34,22 @@
         
         <img src="/src/assets/icons/circle-user.svg">
         <div class="user-info">
-          <p class="user-name">{{ user_name }}</p>
+          <button class="profile" @click="profile()">
+            <p class="user-name">{{ user_name }}</p>
           <p class="user-role">{{ user_role }}</p>
+          </button>
         </div>
       </div>
-      <button class="logout-button">
-        <!-- place an icon here -->
+      <button @click="logout()" class="logout-button">
         <span>Logout</span>
       </button>
     </div>
   </aside>
 </template>
 <script setup>
-import { defineProps} from 'vue';
+import { defineProps,defineEmits, queuePostFlushCb} from 'vue';
+import useAuthStore from '@/stores/auth';
+const auth=useAuthStore();
 const props = defineProps({
   info: {
     type: Array,
@@ -62,8 +65,18 @@ const props = defineProps({
   }
 
 });
+const emit=defineEmits(['profile','changemain']);
 const current = props.info[0];
+function profile(){
+  emit('profile')
+}
 
+async function logout(){
+  console.log('logout is working');
+  console.log(auth.user.id,auth.user.role)
+  const resposne = auth.logout(auth.user.id,auth.user.role)
+  return;
+}
 </script>
 <style scoped>
 
@@ -199,5 +212,10 @@ const current = props.info[0];
 }
 .log{
   filter: invert(100%);
+}
+.profile{
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
 }
 </style>

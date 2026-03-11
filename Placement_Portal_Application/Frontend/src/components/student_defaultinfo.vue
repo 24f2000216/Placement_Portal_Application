@@ -1,10 +1,10 @@
 <template>
-  <main v-if="record_for == 'Drive'  && !record.length">
+  <main v-if="record_for == 'drive'  && !record.length">
    <span class="section-title">Drive's Are Not Currently Available</span><hr>
    <span class="section-subtitle">Please try Again Later</span>
 
   </main>
-  <main v-if="record_for == 'Drive' && record.length" class="main-viewport">
+  <main v-if="record_for == 'drive' && record.length" class="main-viewport">
 
 
     <div class="table-controls">
@@ -12,12 +12,8 @@
         <h2 class="section-title">Placement Drive</h2>
         <p class="section-subtitle">Apply For Placements</p>
       </div>
-      <div class="control-right">
-        <button @click="download_data()" class="btn-download">
-          <img src="/src/assets/icons/download.svg">
-          Export CSV
-        </button>
-      </div>
+      
+      
     </div>
 
     <div class="table-container">
@@ -77,48 +73,20 @@
 
             </div>
             </td>
-
-            <!-- <span v-show="key_ != 'Verified' && key_ != 'id'">
-                  <span @click="$emit('openupper',{'info':company,'tab':record_for})" class="verified pointer" v-if="key_ == 'Company Name' && company['Verified'] == 1">
-
-                    {{ company['Company Name'] }}
-                  </span>
-                  <span  @click="$emit('openupper',{'info':company,'tab':record_for})" class="unverified pointer" v-if="key_ == 'Company Name' && company['Verified'] == 0">
-
-                    {{ company['Company Name'] }}
-
-                  </span>
-
-                  <span v-if="key_ != 'Action' && key_ != 'Company Name'">{{ company[key_] }}</span>
-                  <span v-if="key_ == 'Action'">
-
-                    <button v-if="company[key_] == false" class="block btn"
-                      @click="$emit('block', { id: company['id'], role: record_for })">Block</button>
-                    <button v-if="company[key_] == true" class="unblock btn"
-                      @click="$emit('block', { id: company['id'], role: record_for })">UnBlock</button>
-                  </span>
-                </span> -->
-
-
-
-
-
           </tr>
-
-
         </tbody>
       </table>
     </div>
 
    
   </main>
-   <main v-if="record_for == 'Applicatioon'  && !record.length">
+   <main v-if="record_for == 'applicatioon'  && !record.length">
    <span class="section-title">No Application Record</span><hr>
    <span class="section-subtitle">Please Apply For Application First</span>
 
   </main>
 
-   <main v-if="record_for == 'Application' && record.length" class="main-viewport">
+   <main v-if="record_for == 'application' && record.length" class="main-viewport">
 
 
     <div class="table-controls">
@@ -191,39 +159,26 @@
 
             <td>
             <div class="user-cell">
-              {{ drive['Status'] }}
+              <span class="pending_" v-if="drive['Status'] == 'pending' ">
+                    
+                      Pending
+                   
+                  </span>
+                  <span class="shortlist" v-if="drive['Status'] == 'shortlist'">
+                    
+                      Selected
+                  </span>
+                  <span class="accepted" v-if="drive['Status'] == 'accepted'">
+                    Accepted
+                  </span>
+                  <span class="rejected_" v-if="drive['Status'] == 'reject'">
+                    Rejected
+
+                  </span>
 
             </div>
-            </td>
-
-            <!-- <span v-show="key_ != 'Verified' && key_ != 'id'">
-                  <span @click="$emit('openupper',{'info':company,'tab':record_for})" class="verified pointer" v-if="key_ == 'Company Name' && company['Verified'] == 1">
-
-                    {{ company['Company Name'] }}
-                  </span>
-                  <span  @click="$emit('openupper',{'info':company,'tab':record_for})" class="unverified pointer" v-if="key_ == 'Company Name' && company['Verified'] == 0">
-
-                    {{ company['Company Name'] }}
-
-                  </span>
-
-                  <span v-if="key_ != 'Action' && key_ != 'Company Name'">{{ company[key_] }}</span>
-                  <span v-if="key_ == 'Action'">
-
-                    <button v-if="company[key_] == false" class="block btn"
-                      @click="$emit('block', { id: company['id'], role: record_for })">Block</button>
-                    <button v-if="company[key_] == true" class="unblock btn"
-                      @click="$emit('block', { id: company['id'], role: record_for })">UnBlock</button>
-                  </span>
-                </span> -->
-
-
-
-
-
+            </td> 
           </tr>
-
-
         </tbody>
       </table>
     </div>
@@ -256,14 +211,13 @@ function download_data() {
 
 
 </script>
-<style>
+<style >
 .main-viewport {
   padding: 0;
-  /* Let the container handle outer padding */
   padding-left: 15px;
 }
 
-/* Header Controls */
+
 .table-controls {
   display: flex;
   justify-content: space-between;
@@ -285,7 +239,7 @@ function download_data() {
   margin-top: 4px;
 }
 
-/* Download Button Styling */
+
 .btn-download {
   display: flex;
   align-items: center;
@@ -306,7 +260,7 @@ function download_data() {
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-/* Table Design */
+
 .table-controls {
   position: sticky;
   top: 0;
@@ -320,7 +274,6 @@ function download_data() {
   border-radius: 16px;
   border: 1px solid #edf2f7;
   overflow: hidden;
-  /* Clips the corners of the table to match container radius */
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
   width: 100%;
 }
@@ -354,7 +307,7 @@ function download_data() {
 
 
 
-/* Visual Components inside Table */
+
 .user-cell {
   display: flex;
   align-items: center;
@@ -380,11 +333,9 @@ function download_data() {
   padding: 4px 8px;
   border-radius: 6px;
   font-family: 'Courier New', Courier, monospace;
-  /* Monospace for alignment */
   font-weight: 600;
 }
 
-/* Status Badges */
 .badge {
   padding: 4px 10px;
   border-radius: 20px;
@@ -402,7 +353,7 @@ function download_data() {
   color: #991b1b;
 }
 
-/* Action Buttons */
+
 .btn-block {
   background: none;
   border: 1px solid #fee2e2;
@@ -418,7 +369,7 @@ function download_data() {
   background: #fef2f2;
 }
 
-/* Utility Classes */
+
 .text-right {
   text-align: right;
 }
@@ -430,9 +381,7 @@ function download_data() {
 
 .block {
   background-color: #fee2e2;
-  /* Light red */
   color: #dc2626;
-  /* Dark red text */
   border: 1px solid #fecaca;
 
 }
@@ -448,25 +397,21 @@ function download_data() {
 
 .block:hover {
   background-color: #dc2626;
-  /* Turn solid red */
   color: white;
   box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
   transform: translateY(-2px);
-  /* Slight lift effect */
+
 
 }
 
 .unblock {
   background-color: #f0fdf4;
-  /* Light green */
   color: #16a34a;
-  /* Dark green text */
   border: 1px solid #bbf7d0;
 }
 
 .unblock:hover {
   background-color: #16a34a;
-  /* Turn solid green */
   color: white;
   box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
   transform: translateY(-2px);
@@ -517,6 +462,8 @@ function download_data() {
   border: none;
   transition: background-color 0.9s ease-out;
   transition: transform 0.9s ease-out;
+  color: #fff;
+  background-color: rgba(89, 89, 235, 0.623);
 }
 
 .view {
@@ -526,7 +473,7 @@ function download_data() {
 }
 
 .verify:hover {
-    background-color: rgba(70, 70, 233, 0.509);
+    background-color: rgba(70, 70, 233, 0.73);
   color: white;
 
 }
@@ -534,5 +481,48 @@ function download_data() {
 .view:hover {
   background-color: blue;
   color: white;
+}
+.pending_{
+  background-color: rgba(70, 70, 233, 0.509);
+  transform: scale(1.01);
+  padding:5px;
+  border-radius: 10px;
+  font-family: monospace;
+  color: white;
+}
+.pending_:hover{
+  background-color: rgba(70, 70, 233, 0.623);
+  
+ 
+
+}
+.shortlist{
+  background-color: rgb(178, 239, 86);
+  padding:5px;
+  border-radius: 10px;
+  font-family: monospace;
+  color: white;
+}
+.accepted{
+  background-color: rgb(50, 190, 85);
+  padding:5px;
+  border-radius: 10px;
+  font-family: monospace;
+  color: white;
+}
+.accepted:hover{
+   background-color: rgb(58, 215, 97);
+
+}
+.rejected_{
+  background-color: rgb(237, 144, 144);
+  padding:5px;
+  border-radius: 10px;
+  font-family: monospace;
+  color: white;
+}
+.rejected_:hover{
+  background-color: rgb(240, 129, 129);
+
 }
 </style>

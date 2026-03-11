@@ -22,7 +22,7 @@
 
         <div class="input-group">
           <label for="password">Password</label>
-          <input v-model="password" type="password" id="password" placeholder="...">
+          <input v-model="password" type="password" placeholder="...">
         </div>
 
         <button  class="submit-btn">Sign In</button>

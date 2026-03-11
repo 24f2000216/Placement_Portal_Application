@@ -15,85 +15,78 @@
 
     <form class="styled-form" >
       <div class="form-group">
-        <label for="studentName">ID</label>
+        <label >ID</label>
         <input 
           type="text" 
-          id="studentName" 
           :placeholder='info["id"]'
           readonly
         />
       </div>
       <div class="form-group">
-      <label for="studentName">User Name</label>
+      <label >User Name</label>
         <input 
           type="text" 
-          id="studentName" 
+          
           :placeholder='info["User Name"]'
           readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">Roll Number</label>
+        <label>Roll Number</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+      
           :placeholder='info["Roll Number"]'
           readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">Batch</label>
+        <label >Batch</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+     
           :placeholder='info["Batch"]'
           readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">Branch</label>
+        <label >Branch</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+       
           :placeholder='info["Branch"]'
           readonly=
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">CGPA</label>
+        <label>CGPA</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+         
           :placeholder='info["CGPA"]'
           readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">Gender</label>
+        <label>Gender</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+  
           :placeholder='info["Gender"]'
           readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">State</label>
+        <label >State</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+        
           :placeholder='info["State"]'
           readonly
         />
@@ -116,74 +109,69 @@
 
     <form class="styled-form" >
       <div class="form-group">
-        <label for="studentName">ID</label>
+        <label >ID</label>
         <input 
           type="text" 
-          id="studentName" 
+     
           :placeholder='info["id"]'
           readonly
         />
       </div>
       <div class="form-group">
-      <label for="studentName">Company Name</label>
+      <label >Company Name</label>
         <input 
           type="text" 
-          id="studentName" 
+       
           :placeholder='info["Company Name"]'
           readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">Company Type</label>
+        <label >Company Type</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+      
           :placeholder='info["Type"]'
           readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">Company Location</label>
+        <label >Company Location</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+        
           :placeholder='info["Location"]'
           readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">HR Name</label>
+        <label >HR Name</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+     
           :placeholder='info["HR Name"]'
           readonly=
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">HR Email</label>
+        <label >HR Email</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+      
           :placeholder='info["HR Email"]'
           readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">HR Contact</label>
+        <label >HR Contact</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+      
           :placeholder='info["HR Contact"]'
           readonly
         />
@@ -193,7 +181,7 @@
         <label v-if="info['Verified'] == false" for="cgpa">
           The Company is Not Verified Yet
         </label>
-        <label v-else for="cgpa">
+        <label v-else >
           The Company is Verified 
         </label>
 
@@ -225,99 +213,212 @@
 
     <form class="styled-form" >
       <div class="form-group">
-        <label for="studentName">Title</label>
+        <label >Title</label>
         <input 
           type="text" 
-          id="studentName" 
+        
           :placeholder='info["Title"]'
           readonly
         />
       </div>
       <div class="form-group">
-      <label for="studentName">Job Type</label>
+      <label >Job Type</label>
         <input 
           type="text" 
-          id="studentName" 
+     
           :placeholder='info["Job Type"]'
           readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">Location</label>
+        <label >Location</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+         
           :placeholder='info["Location"]'
           readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">Eligibility CCGPA</label>
+        <label >Eligibility CCGPA</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+         
           :placeholder='info["Eligibility CGPA"]'
           readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">Skill Required</label>
+        <label >Skill Required</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+        
           :placeholder='info["Skill Required"]'
           readonly=
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">Salary</label>
+        <label >Salary</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+       
           :placeholder='info["Salary"]'
           readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">Created Data</label>
+        <label >Created Data</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+       
           :placeholder='info["Created Date"]'
           readonly
         />
       </div>
 
       <div class="form-group">
-        <label for="cgpa">Deadline</label>
+        <label >Deadline</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+        
           :placeholder='info["Deadline"]'
           readonly
         />
       </div>
       <div class="form-group">
-        <label for="cgpa">Total Application</label>
+        <label >Total Application</label>
         <input 
           type="number" 
-          id="cgpa" 
-          step="0.01" 
+       
           :placeholder='info["Total Application"]'
           readonly
         />
       </div>
+
+  
+    </form>
+  </div>
+
+
+
+  <div v-if="upper == 'Application'  && form == false" class="form-container">
+    <div class="form-header">
+     <div>
+       <h2>Application Details :</h2>
+      <p>Validate Provided Details </p>
+     </div>
+     <div>
+      <button class="close" @click="$emit('removeupper')">
+        <img src="/src/assets/icons/x.svg">
+      </button>
+     </div>
+    </div>
+
+    <form class="styled-form" >
+      <div class="form-group">
+        <label >Student Name</label>
+        <input 
+          type="text" 
+         
+          :placeholder='info["Student Name"]'
+          readonly
+        />
+      </div>
+      <div class="form-group">
+      <label >Student Rollnumber</label>
+        <input 
+          type="text" 
+       
+          :placeholder='info["Roll Number"]'
+          readonly
+        />
+      </div>
+
+      <div class="form-group">
+        <label >Student Experience</label>
+        <input 
+          type="number" 
+         
+          :placeholder='info["Experience"]'
+          readonly
+        />
+      </div>
+       <div class="form-group">
+        <label >Student Contact</label>
+        <input 
+          type="number" 
+      
+          :placeholder='info["Contact"]'
+          readonly
+        />
+      </div>
+       <div class="form-group">
+        <label >Student CGPA</label>
+        <input 
+          type="number" 
+      
+          :placeholder='info["CGPA"]'
+          readonly
+        />
+      </div>
+
+      <div class="form-group">
+        <label >Eligibility CCGPA</label>
+        <input 
+          type="number" 
+      
+          :placeholder='info["Eligibility CGPA"]'
+          readonly
+        />
+      </div>
+       <div class="form-group">
+        <label >Job Type</label>
+        <input 
+          type="text" 
+        
+          :placeholder='info["Job Type"]'
+          readonly
+        />
+      </div>
+
+      <div class="form-group">
+        <label >Skill Required</label>
+        <input 
+          type="text" 
+        
+          :placeholder='info["Skill Required"]'
+          readonly=
+        />
+      </div>
+
+      <div class="form-group">
+        <label >Salary</label>
+        <input 
+          type="number" 
+        
+          :placeholder='info["Salary"]'
+          readonly
+        />
+      </div>
+
+
+
+      <div class="form-group">
+        <label >Deadline</label>
+        <input 
+          type="text" 
+      
+          :placeholder='info["Deadline"]'
+          readonly
+        />
+      </div>
+     
+    
 
   
     </form>
@@ -436,6 +537,156 @@
     </form>
   </div>
 
+
+  <div v-if="upper == 'company_profile'  && form == false" class="form-container">
+    <div class="form-header">
+     <div>
+       <h2>Company Details :</h2>
+      <p>Check Provided Details </p>
+     </div>
+     <div>
+      <button class="close" @click="$emit('removeupper')">
+        <img src="/src/assets/icons/x.svg">
+      </button>
+     </div>
+    </div>
+
+    <form class="styled-form" >
+      <div class="form-group">
+        <label for="studentName">Company Name</label>
+        <input 
+          type="text" 
+         
+          :placeholder='info["Company Name"]'
+          readonly
+        />
+      </div>
+      <div class="form-group">
+      <label for="studentName">Company Type</label>
+        <input 
+          type="text" 
+       
+          :placeholder='info["Type"]'
+          readonly
+        />
+      </div>
+
+       <div class="form-group">
+        <label for="cgpa">Company Location</label>
+        <input 
+          type="text" 
+      
+          :placeholder='info["Location"]'
+          readonly
+        />
+      </div>
+       <div class="form-group">
+        <label for="cgpa">HR Name</label>
+        <input 
+          type="text" 
+      
+          :placeholder='info["HR Name"]'
+          readonly
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="cgpa">HR Email</label>
+        <input 
+          type="text" 
+      
+          :placeholder='info["HR Email"]'
+          readonly
+        />
+      </div>
+       <div class="form-group">
+        <label for="cgpa">HR Contact</label>
+        <input 
+          type="text" 
+        
+          :placeholder='info["HR Contact"]'
+          readonly
+        />
+      </div>
+    </form>
+  </div>
+
+
+  <div v-if="upper == 'student_profile'  && form == false" class="form-container">
+    <div class="form-header">
+     <div>
+       <h2>Student Details :</h2>
+      <p>Check Provided Details </p>
+     </div>
+     <div>
+      <button class="close" @click="$emit('removeupper')">
+        <img src="/src/assets/icons/x.svg">
+      </button>
+     </div>
+    </div>
+
+    <form class="styled-form" >
+      <div class="form-group">
+        <label for="studentName">Student Name</label>
+        <input 
+          type="text" 
+         
+          :placeholder='info["User Name"]'
+          readonly
+        />
+      </div>
+      <div class="form-group">
+      <label for="studentName">Studnet Email</label>
+        <input 
+          type="text" 
+       
+          :placeholder='info["Email"]'
+          readonly
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="cgpa">Student Rollnumber</label>
+        <input 
+          type="number" 
+         
+          :placeholder='info["Roll Number"]'
+          readonly
+        />
+      </div>
+       <div class="form-group">
+        <label for="cgpa">Branch</label>
+        <input 
+          type="text" 
+      
+          :placeholder='info["Branch"]'
+          readonly
+        />
+      </div>
+       <div class="form-group">
+        <label for="cgpa">Batch</label>
+        <input 
+          type="text" 
+      
+          :placeholder='info["Batch"]'
+          readonly
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="cgpa">Contact</label>
+        <input 
+          type="number" 
+      
+          :placeholder='info["Contact"]'
+          readonly
+        />
+      </div>
+       
+    </form>
+  </div>
+
+
 </template>
 <script setup>
 import { defineProps,defineEmits ,ref,reactive} from 'vue';
@@ -483,7 +734,7 @@ async function create_drive(){
 
 
 </script>
-<style>
+<style >
 .form-container {
   background: #ffffff;
   position: absolute;

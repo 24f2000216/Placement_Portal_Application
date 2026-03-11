@@ -7,11 +7,21 @@ const adminStore = defineStore('admin',() => {
     const companies_data = ref([]);
     const drives_data = ref([]);
     const applications_data = ref([]);
+    const dashboard_data = ref([]);
     const base_card = ref([]);
+    async function dashboard(){
+        try{
+            const response= await adminservice.get_dashboard();
+            dashboard_data.value=response;
+            
+        }catch(error){
+            console.log(error);
+        }
+    }
     async function student(){
         try{
             const response = await adminservice.get_student();
-           
+             console.log(response)
             students_data.value=response.Students;
             base_card.value=response.Cards;
             
@@ -137,7 +147,7 @@ const adminStore = defineStore('admin',() => {
             console.log(error)
         }};
    
-    return {students_data,verify,search,rejected,download,companies_data,block,drives_data,applications_data,base_card,application,student,company,drive}
+    return {students_data,verify,dashboard,dashboard_data,search,rejected,download,companies_data,block,drives_data,applications_data,base_card,application,student,company,drive}
 
 
 
