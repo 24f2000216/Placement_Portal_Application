@@ -31,7 +31,7 @@
 </template>
 
 <script setup>
-import { ref, watch,computed, defineProps } from 'vue';
+import { onUnmounted, ref, watch,computed, defineProps } from 'vue';
 import { Chart } from 'chart.js/auto';
 
 const prop = defineProps({
@@ -45,9 +45,9 @@ const prop = defineProps({
 });
 
 const title ={
-  'Admin':{'chart_1':'Number of Application Per Placememtn Drive','chart_2':'Number of Student Per Branch','chart_3':'Number of Student Per Batch','chart_4':'Application Status Distribution'},
-  'Student':{'chart_1':'Number of Student Per Batches','chart_2':'Number of Student Per Branch','chart_3':'Number of Student Per State','chart_4':'CGPA Distribution'},
-  'Company':{'chart_1':'Number of Application Per Job Type','chart_2':'Number of Application Per Placement Drive','chart_3':'Distribution of Drive Status','chart_4':'Distribution of Application Status'}
+  'Admin':{'chart_1':'Number of Application Per Placement Drive','chart_2':'Number of Student Per Branch','chart_3':'Number of Student Per Batch','chart_4':'Application Status Distribution'},
+  'Student':{'chart_1':'Application Status Distribution','chart_2':'Applications By Job Type','chart_3':'Eligible Drives By Job Type','chart_4':'CGPA Distribution'},
+  'Company':{'chart_1':'Number of Application Per Placement Drive','chart_2':'Number of Application Per Job Type','chart_3':'Distribution of Drive Status','chart_4':'Distribution of Application Status'}
 }
 
 const show = computed (() =>{
@@ -66,7 +66,6 @@ const chartC = ref(null);
 const chartD = ref(null);
 
 
-
 let chartInstances = {};
 
 function renderCharts() {
@@ -79,12 +78,14 @@ function renderCharts() {
 
   configs.forEach(config => {
     const canvas = config.ref.value;
-    const chartData = prop.data[config.key];
+    if (!prop.data || !canvas) return;
 
-    if (!canvas || !chartData) return;
+    const chartData = prop.data[config.key];
+    if (!chartData) return;
 
     if (chartInstances[config.key]) {
       chartInstances[config.key].destroy();
+      chartInstances[config.key] = null;
     }
 
     chartInstances[config.key] = new Chart(canvas, {
@@ -101,7 +102,11 @@ function renderCharts() {
         }]
       },
       options: {
-        maintainAspectRatio: false  
+        maintainAspectRatio: false,
+        responsive: true,
+        animation: {
+          duration: 0
+        }
       }
     });
   });
@@ -110,6 +115,13 @@ function renderCharts() {
 watch(() => prop.data, (newVal) => {
   if (newVal) renderCharts();
 }, { immediate: true });
+
+onUnmounted(() => {
+  Object.values(chartInstances).forEach(chart => {
+    if (chart) chart.destroy();
+  });
+  chartInstances = {};
+});
 </script>
 
 <style scoped>
@@ -127,16 +139,15 @@ watch(() => prop.data, (newVal) => {
 }
 
 .sub-box {
-  
   background-color: transparent;
 
   border-radius: 8px;
   padding: 15px;
   min-height: 300px;   
   
-  width: 700px !important;   
+  width: 100%;   
   height: 350px !important;
-  border:1px solid grey;
+  border:1px solid var(--slate-200);
   margin:5px;
  
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
@@ -144,8 +155,8 @@ watch(() => prop.data, (newVal) => {
 }
 
 .sub-box canvas {
-  width: 80% ;   
-  height: 80% ; 
+  width: 100% ;   
+  height: 100% ; 
 }
 
 @media (max-width: 768px) {
@@ -154,9 +165,9 @@ watch(() => prop.data, (newVal) => {
   }
 }
 h4{
-  font-family: monospace;
-  color: grey;
-  font-size: 1rem;
+  font-family: var(--font);
+  color: var(--slate-500);
+  font-size: 0.85rem;
   margin-top: 10px;
   display:inline-block;
 

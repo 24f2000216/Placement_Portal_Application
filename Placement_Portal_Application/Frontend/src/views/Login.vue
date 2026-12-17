@@ -25,7 +25,9 @@
           <input v-model="password" type="password" placeholder="...">
         </div>
 
-        <button  class="submit-btn">Sign In</button>
+        <button  class="submit-btn" :disabled="isloading" type="submit">
+        {{ isloading ? 'Signing in...' : 'Sign In' }}
+      </button>
       </form>
       
       <div class="form-footer">
@@ -39,6 +41,7 @@
 <script setup>
 import {computed,reactive,ref,onMounted} from 'vue'
 import { useRoute,useRouter } from 'vue-router'
+import { dashboardForRole } from '@/router'
 import Alert from '@/components/Alert.vue'
 import useAuthStore from '@/stores/auth';
 const route =useRoute();
@@ -54,46 +57,51 @@ const isloading=ref(false);
 
 async function login(){
   isloading.value=true
-  const response = await auth.login({'email':email.value,'password':password.value});
-  console.log('inlogin form')
-  console.log(response);
-  if (response.status_code == 1){
-   alert.status_code=response.status_code;
-   alert.message=response.message
-  }else{
-   if( response.User.role == 'Admin'){
-     router.push('admin-dashboard');
-   }else if(response.User.role == 'Student'){
-     router.push('student-dashboard');
-   }else{
-     router.push('company-dashboard')
-   }
+  alert.status_code='';
+  alert.message='';
+  try{
+    const response = await auth.login({'email':email.value,'password':password.value});
+    console.log('inlogin form')
+    console.log(response);
+    if (response.status_code == 1){
+     alert.status_code=response.status_code;
+     alert.message=response.message;
+    }else{
+      const redirect = route.query.redirect || dashboardForRole(response.User.role);
+      router.push(redirect);
+    }
+  }catch(error){
+    alert.status_code=1;
+    alert.message=error.message || 'Unable to sign in. Please try again.';
+    console.log(error);
+  }finally{
+    isloading.value=false;
   }
-
-  isloading.value=false;
-
-
 }
 function reset(){
-  
-  alert.status_code=ref(null);
-  alert.message=ref(null);
+  alert.status_code='';
+  alert.message='';
   return;
 }
+
 onMounted(() => {
+  if (route.query.expired === 'true') {
+    alert.status_code=0;
+    alert.message='Your session has expired. Please sign in again.';
+  }
   if (route.query.registered == 'true') {
     if(route.query.role == 'Student'){
       alert.status_code=0;
-      alert.message='Student Registered Sucessfully';
+      alert.message='Student Registered Successfully';
     }else{
       alert.status_code=0;
-      alert.message='Please Wait Till we Verified Your Details'
+      alert.message='Please Wait Till we Verify Your Details';
 
     }
   }
 });
 </script>
-<style>
+<style scoped>
 * {
   margin: 0;
   padding: 0;

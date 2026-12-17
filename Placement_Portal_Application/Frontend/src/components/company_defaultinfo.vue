@@ -3,10 +3,10 @@
     <div class="table-head">
       <div class="control-left">
         <h2 class="title">Placement Drives:</h2>
-        <p class="subtitle">Manage And Manintain the Placement Drive Data Here</p>
+        <p class="subtitle">Manage And Maintain the Placement Drive Data Here</p>
       </div>
       <div class="control-right">
-        <button @click="$emit('create_drive')" class=" btn btn-download">
+        <button @click="$emit('create_drive')" class="btn btn-download">
           <img src="/src/assets/icons/layers-plus.svg">
           Create Drive
         </button>
@@ -85,6 +85,7 @@
                 {{ drive['Eligibility CGPA'] }}
               </div>
             </td>
+
             <td>
               <div class="user-cell">
                 {{ drive['Deadline'] }}
@@ -94,13 +95,12 @@
 
             <td>
               <div class="user-cell">
-                <span class="status approved" v-if="drive['Status'] == 'accepted'">Approved</span>
+                <span class="status accepted" v-if="drive['Status'] == 'accepted'">Accepted</span>
                 <span class="status pending" v-if="drive['Status'] == 'pending'">Pending</span>
                 <span class="status rejected" v-if="drive['Status'] == 'rejected'">Rejected</span>
 
               </div>
             </td>
-
 
 
           </tr>
@@ -137,14 +137,14 @@
         <table class="table">
           <thead>
             <tr>
-              <td>Name</td>
-              <td>Roll Number</td>
-              <td>Branch</td>
-              <td>Batch</td>
-              <td>Experience</td>
-              <td>CGPA</td>
-              <td>Contact</td>
-              <td>Action</td>
+              <th>Name</th>
+              <th>Roll Number</th>
+              <th>Branch</th>
+              <th>Batch</th>
+              <th>Experience</th>
+              <th>CGPA</th>
+              <th>Contact</th>
+              <th>Action</th>
 
             </tr>
           </thead>
@@ -188,6 +188,7 @@
                 </div>
               </td>
               <td>
+              
                 <div class="user-cell">
                   <span v-if="application['Status'] == 'pending' ">
                     <button class="btn pending_" @click="updatestatus(application,'shortlist')">
@@ -207,14 +208,14 @@
                   </span>
                   <span v-if="application['Status'] != 'accepted' && application['Status'] != 'reject'">
                     <button class="btn rejected_" @click="updatestatus(application,'reject')">Reject</button>
-
                   </span>
-                 
-
 
 
                 </div>
+
+
               </td>
+
 
             </tr>
 
@@ -266,20 +267,22 @@ function updatestatus(application,key){
   justify-content: space-between;
   align-items: flex-end;
   margin-bottom: 24px;
-  background-color: red;
-
+  background-color: var(--slate-100);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border-bottom: 1px solid var(--slate-200);
 }
 
 .title {
   font-size: 1.4rem;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--slate-800);
   margin: 0;
 }
 
 .subtitle {
   font-size: 0.9rem;
-  color: #64748b;
+  color: var(--slate-500);
   margin-top: 4px;
 }
 
@@ -289,11 +292,11 @@ function updatestatus(application,key){
   align-items: center;
   gap: 8px;
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--slate-200);
   padding: 10px 18px;
   border-radius: 10px;
   font-weight: 600;
-  color: #475569;
+  color: var(--slate-600);
   cursor: pointer;
   transition: all 0.2s;
   width: 8rem;
@@ -301,8 +304,8 @@ function updatestatus(application,key){
 }
 
 .btn-download:hover {
-  background-color: #f8fafc;
-  border-color: #cbd5e1;
+  background-color: var(--slate-50);
+  border-color: var(--slate-300);
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
@@ -313,6 +316,7 @@ function updatestatus(application,key){
   background-color: white;
   padding-bottom: 15px;
   z-index: 200;
+  border-bottom: 1px solid var(--slate-200);
 }
 
 .table-body {
@@ -320,9 +324,9 @@ function updatestatus(application,key){
   border-radius: 16px;
   border: 1px solid #edf2f7;
   overflow: hidden;
- 
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
   min-height: 90vh;
+  padding: 24px;
 
 }
 
@@ -332,29 +336,28 @@ function updatestatus(application,key){
   text-align: left;
 
 
-
 }
 
 .table th {
-  background-color: #f8fafc;
+  background-color: var(--slate-100);
   padding: 16px 24px;
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #64748b;
+  color: var(--slate-600);
   font-weight: 700;
-  border-bottom: 1px solid #edf2f7;
+  border-bottom: 1px solid var(--slate-200);
 
 }
 
 .table td {
   padding: 18px 24px;
   font-size: 0.9rem;
-  color: #334155;
-  border-bottom: 1px solid #f1f5f9;
+  color: var(--slate-600);
+  border-bottom: 1px solid var(--slate-200);
+
 
 }
-
 
 
 .user-cell {
@@ -363,6 +366,8 @@ function updatestatus(application,key){
   gap: 12px;
   font-weight: 500;
   position: relative;
+
+
 }
 
 
@@ -375,50 +380,29 @@ function updatestatus(application,key){
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s;
+
+
 }
 
 .btn-block:hover {
   background: #fef2f2;
 }
 
+
 .block {
   background-color: #fee2e2;
   color: #dc2626;
   border: 1px solid #fecaca;
 
-}
-
-thead {
-  background-color: #f8fafc;
-  padding: 16px 24px;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #64748b;
-  font-weight: 700;
-  border-bottom: 1px solid #edf2f7;
-
-}
-
-.btn {
-  height: 2rem;
-  width: 4rem;
-  margin-left: 5px;
-  padding: 5px;
-  border-radius: 15%;
-  cursor: pointer;
-  background-color: transparent;
-  border: none;
 
 }
 
 .block:hover {
   background-color: #dc2626;
-  
   color: white;
   box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
   transform: translateY(-2px);
-  
+
 
 }
 
@@ -428,15 +412,19 @@ thead {
   border: 1px solid #bbf7d0;
 }
 
+
 .unblock:hover {
   background-color: #16a34a;
   color: white;
   box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
   transform: translateY(-2px);
+
+
 }
 
 .verified {
   position: relative;
+
 
 }
 
@@ -450,10 +438,12 @@ thead {
   background-color: yellowgreen;
   border-radius: 50%;
 
+
 }
 
 .unverified {
   position: relative;
+
 
 }
 
@@ -467,12 +457,14 @@ thead {
   background-color: red;
   border-radius: 50%;
 
+
 }
 
 .pointer {
   background-color: transparent;
   border: none;
   cursor: pointer;
+
 
 }
 
@@ -483,17 +475,19 @@ thead {
 
 }
 
+
 .status {
-  background-color: red;
+  background-color: var(--slate-100);
   padding: 5px;
   border-radius: 10px;
-  font-family: sans-serif;
+  font-family: var(--font);
   font-size: small;
-  color: white;
+  color: var(--slate-600);
+
+
 }
 
 .pending {
- 
   background-color: rgba(70, 70, 233, 0.509);
 
 }
@@ -505,6 +499,7 @@ thead {
 .rejected {
   background-color: rgb(237, 144, 144)
 }
+
 
 .pdot::before {
   content: '';
@@ -544,16 +539,20 @@ thead {
 
 
 }
+
 .pending_{
   background-color: rgba(70, 70, 233, 0.509);
   padding:5px;
   border-radius: 10px;
   font-family: monospace;
   color: white;
+
+
 }
 .pending_:hover{
   background-color: rgba(70, 70, 233, 0.623);
   transform: scale(1.01);
+
 
 }
 .shortlist{
@@ -562,7 +561,8 @@ thead {
   border-radius: 10px;
   font-family: monospace;
   color: white;
-  
+
+
 }
 .accepted{
   background-color: rgb(50, 190, 85);
@@ -570,12 +570,15 @@ thead {
   border-radius: 10px;
   font-family: monospace;
   color: white;
+
+
 }
 .rejected{
   padding:5px;
   border-radius: 10px;
   font-family: monospace;
   color: white;
+
 
 }
 .rejected_{
@@ -584,5 +587,7 @@ thead {
   border-radius: 10px;
   font-family: monospace;
   color: white;
+
+
 }
 </style>

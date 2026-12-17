@@ -1,34 +1,30 @@
 import api from '@/service/api.js'
+
 const authservice = {
-    async register(UserData){
-        
-        const response = await api.post('/register',UserData)
-       
-        return response;
-    },
-    async login(credentials){
-        const response =await  api.post('/login',{
-           'email': credentials.email,
-            'password': credentials.password
-        });
-        return response;
+  async register(userData) {
+    const response = await api.post('/register', userData)
+    return response.data
+  },
 
-    },
-    async logout(user_id,role){
-        if(role =='Admin'){
-            const response = await api.get(`/admin/logout/${user_id}`)
-            return response.data
+  async login(credentials) {
+    const response = await api.post('/login', {
+      email: credentials.email,
+      password: credentials.password,
+    })
+    return response.data
+  },
 
-        }else if(role == 'Company'){
-            const response = await api.get(`/company/logout/${user_id}`)
-            return response.data
+  async logout(userId, role) {
+    const prefix =
+      role === 'Admin' ? 'admin' : role === 'Company' ? 'company' : 'student'
+    const response = await api.get(`/${prefix}/logout/${userId}`)
+    return response.data
+  },
 
-        }else{
-            const response = await api.get(`/student/logout/${user_id}`)
-            return response.data
-
-        }
-    }
-};
+  async me() {
+    const response = await api.get('/api/health')
+    return response.data
+  },
+}
 
 export default authservice

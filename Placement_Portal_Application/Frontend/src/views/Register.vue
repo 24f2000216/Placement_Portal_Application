@@ -1,193 +1,175 @@
 <template>
-  
   <div class="page">
     <Alert v-show="alert.message" :alert="alert" @reset="reset"></Alert>
-   
-    <div class="login-card">
 
+    <div class="login-card">
       <div class="card">
         <h2>Connect With US!</h2>
         <p class="subtitle">Please enter your details</p>
 
         <form @submit.prevent="handle_register" id="registerform">
-          <div v-show="role == 'Student'">
-            <!-- personal info -->
-            <div v-if="step == 0" class="personal-info">
-              <div class="input-group">
-                <label for="name">Name</label>
-                <input type="text" v-model="student_register_form.name" placeholder="Name">
-              </div>
-
-              <div class="input-group">
-                <label for="gender">Gender</label>
-                <input type="bool" v-model="student_register_form.gender"  placeholder="Male">
-              </div>
-
-
-              <div class="input-group">
-                <label for="age">Age</label>
-                <input type="number" v-model="student_register_form.age"  placeholder="25">
-              </div>
-
-              <div class="input-group">
-                <label for="contact">Contact</label>
-                <input type="number" v-model="student_register_form.contact"  placeholder="123456789">
-              </div>
+          <div v-show="role == 'Student'" class="personal-info">
+            <div class="input-group">
+              <label for="name">Name</label>
+              <input type="text" v-model="student_register_form.name" placeholder="Name">
             </div>
 
-            <!-- Locality -->
-            <div v-if="step == 1" class="locality">
-              <div class="input-group">
-                <label for="state">State</label>
-                <input type="text" v-model="student_register_form.state"  placeholder="Punjba">
-              </div>
-
-              <div class="input-group">
-                <label for="city">City</label>
-                <input type="text" v-model="student_register_form.city"  placeholder="Mukerian">
-              </div>
-
-              <div class="input-group">
-                <label for="pin">PIN</label>
-                <input type="number" v-model="student_register_form.pin"  placeholder="123456">
-              </div>
+            <div class="input-group">
+              <label for="gender">Gender</label>
+              <select v-model="student_register_form.gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
             </div>
 
+            <div class="input-group">
+              <label for="age">Age</label>
+              <input type="number" v-model="student_register_form.age" placeholder="25">
+            </div>
 
-            <!-- Academics -->
-            <div v-if="step == 2" class="academics">
-              <div class="input-group">
-                <label for="roll_number">Roll No</label>
-                <input type="number" v-model="student_register_form.roll_number" placeholder="871234">
-              </div>
-              <div class="input-group">
-                <label for="batch">Batch</label>
-                <input type="text" v-model="student_register_form.batch"  placeholder="Mecjinal">
-              </div>
+            <div class="input-group">
+              <label for="state">State</label>
+              <input type="text" v-model="student_register_form.state" placeholder="State">
+            </div>
 
-              <div class="input-group">
-                <label for="branch">Branch</label>
-                <input type="text" v-model="student_register_form.branch"  placeholder="Mechinal">
-              </div>
+            <div class="input-group">
+              <label for="city">City</label>
+              <input type="text" v-model="student_register_form.city" placeholder="City">
+            </div>
 
-              <div class="input-group">
-                <label for="cgpa">CGPA</label>
-                <input type="number" v-model="student_register_form.cgpa" placeholder="85">
-              </div>
+            <div class="input-group">
+              <label for="pin">PIN Code</label>
+              <input type="text" v-model="student_register_form.pin" placeholder="PIN">
+            </div>
+
+            <div class="input-group">
+              <label for="contact">Contact</label>
+              <input type="text" v-model="student_register_form.contact" placeholder="123456789">
+            </div>
+
+            <div class="input-group">
+              <label for="roll_number">Roll No</label>
+              <input type="text" v-model="student_register_form.roll_number" placeholder="871234">
+            </div>
+
+            <div class="input-group">
+              <label for="batch">Batch</label>
+              <input type="text" v-model="student_register_form.batch" placeholder="Mecjinal">
+            </div>
+
+            <div class="input-group">
+              <label for="branch">Branch</label>
+              <input type="text" v-model="student_register_form.branch" placeholder="Mechinal">
+            </div>
+
+            <div class="input-group">
+              <label for="cgpa">CGPA</label>
+              <input type="number" v-model="student_register_form.cgpa" placeholder="85">
             </div>
 
             <!-- Create account -->
-            <div v-if="step == 3" class="account">
-              <div class="input-group">
-                <label for="user_name">User Name</label>
-                <input type="text" v-model="student_register_form.user_name"  placeholder="User Name">
-              </div>
-
-              <div class="input-group">
-                <label for="email">Email</label>
-                <input type="email" v-model="student_register_form.email" placeholder="@gmail.com">
-              </div>
-
-              <div class="input-group">
-                <label for="password">Password</label>
-                <input type="password" v-model="student_register_form.password"  placeholder="12345678">
-              </div>
-
-              <div class="input-group">
-                <label for="github_link">Guthub Link (Optional)</label>
-                <input type="text" v-model="student_register_form.github_link" >
-              </div>
-
-              <div class="input-group">
-                <label for="linkedln_link">Linkedln Link (Optional)</label>
-                <input type="text" v-model="student_register_form.linkdln_link" >
-              </div>
+            <div class="input-group">
+              <label for="user_name">User Name</label>
+              <input type="text" v-model="student_register_form.user_name" placeholder="User Name">
             </div>
 
+            <div class="input-group">
+              <label for="email">Email</label>
+              <input type="email" v-model="student_register_form.email" placeholder="@gmail.com">
+            </div>
 
+            <div class="input-group">
+              <label for="password">Password</label>
+              <input type="password" v-model="student_register_form.password" placeholder="12345678">
+            </div>
+
+            <div class="input-group">
+              <label for="github_link">Guthub Link (Optional)</label>
+              <input type="text" v-model="student_register_form.github_link">
+            </div>
+
+            <div class="input-group">
+              <label for="linkedln_link">Linkedln Link (Optional)</label>
+              <input type="text" v-model="student_register_form.linkdln_link">
+            </div>
           </div>
-          <div v-show="role == 'Company'">
+
+          <div v-show="role == 'Company'" class="company-info">
             <!-- Now here set do set up company -->
             <!-- Comapny Basic Info -->
-            <div v-if="cstep == 0">
+            <div v-show="cstep == 0">
               <div class="input-group">
                 <label for="company_name">Company Name</label>
                 <input type="text" v-model="company_register_form.company_name">
               </div>
 
               <div class="input-group">
-                <label for="comapny_wesite">Comapny Wesite Link</label>
-                <input type="text" v-model="company_register_form.company_website" >
+                <label for="email">Email (login)</label>
+                <input type="email" v-model="company_register_form.email" placeholder="hr@company.com">
+              </div>
+
+              <div class="input-group">
+                <label for="company_website">Company Website Link</label>
+                <input type="text" v-model="company_register_form.company_website">
               </div>
               <div class="input-group">
-                <label for="comapny_type">Comapny Type</label>
-                <input type="text" v-model="company_register_form.company_type" >
+                <label for="company_type">Company Type</label>
+                <input type="text" v-model="company_register_form.company_type">
               </div>
               <div class="input-group">
-                <label for="comapny_location">Comapny HeadQuaters</label>
-                <input type="text" v-model="company_register_form.company_location" >
+                <label for="company_location">Company Headquarters</label>
+                <input type="text" v-model="company_register_form.company_location">
               </div>
               <div class="input-group">
-                <label for="comapny_description">About Company</label>
-                <input type="text" v-model="company_register_form.company_description" >
+                <label for="company_description">About Company</label>
+                <input type="text" v-model="company_register_form.company_description">
               </div>
             </div>
 
-            <!-- comapny hr info tehe one do recrument -->
-            <div v-if="cstep == 1">
+            <!-- Comapny HR info -->
+            <div v-show="cstep == 1">
               <div class="input-group">
-                <label for="comapny_hr">HR Name</label>
-                <input type="text" v-model="company_register_form.company_hr" >
+                <label for="company_hr">HR Name</label>
+                <input type="text" v-model="company_register_form.company_hr">
               </div>
               <div class="input-group">
-                <label for="comapny_hr_email">HR Email</label>
-                <input type="text" v-model="company_register_form.email" >
+                <label for="company_hr_email">HR Email</label>
+                <input type="email" v-model="company_register_form.company_hr_email">
               </div>
               <div class="input-group">
-                <label for="comapny_hr_email">Password</label>
-                <input type="text" v-model="company_register_form.password" >
+                <label for="company_hr_password">Password</label>
+                <input type="password" v-model="company_register_form.password">
               </div>
               <div class="input-group">
-                <label for="comapny_hr_contact">Contact Deatils</label>
-                <input type="text" v-model="company_register_form.company_hr_contact" >
+                <label for="company_hr_contact">Contact Details</label>
+                <input type="text" v-model="company_register_form.company_hr_contact">
               </div>
-
             </div>
           </div>
-          
+
+          <div class="form-footer">
+            Already have an account? <router-link to="login">Login</router-link>
+          </div>
         </form>
-         <div  class="forth">
+
+        <div class="forth">
           <div class="left-btn">
             <div v-show="role =='Company'">
               <button v-if="cstep == 1" class="forth-btn" @click="cstep--">Back</button>
               <button v-if="cstep == 0 " class="forth-btn" @click="cstep++">Next</button>
-              <button v-if="cstep == 1" form="registerform" :disabled="isloading" type="submit" class="forth-btn">Sign In</button>
+              <button v-if="cstep == 1" form="registerform" :disabled="isloading" type="submit" class="forth-btn">Register</button>
             </div>
             <div v-show="role =='Student'">
-               <button v-if="step != 0 " class="forth-btn" @click="prestep">Back</button>
-              <button v-if="step != 3" class="forth-btn" @click="nextstep">Next</button>
-              <button v-if="step == 3" form="registerform" type="submit" class="forth-btn">Sign In</button>
-          
-            </div>
-          </div>
+               <button form="registerform" :disabled="isloading" type="submit" class="forth-btn">Register</button>
+             </div>
+           </div>
           <div class="right-btn">
             Registered As : <button @click="roleswitch" class="forth-btn">{{ role }}</button>
           </div>
             
-         
         </div>
-       
-        
-        <div v-show="role == 'Student'" class="progress" :style="{ width: progress }"></div>
-
-
-
-        <div class="form-footer">
-          Already have an account? <router-link to="login">Login</router-link>
-        </div>
-
       </div>
-
     </div>
   </div>
 </template>
@@ -210,37 +192,38 @@ const isloading=ref(false);
 const cstep=ref(0);
 const role = ref('Student');
 const company_register_form = reactive({
-  company_name:'edutech',
-  company_website:'edutect.com',
-  company_type:'education',
-  company_location:'dekhi',
-  company_description:'our vision is to provided education to those in need',
-  company_hr:'rohan',
-  email:'rohan@gmail.com',
-  password:'12345',
-  company_hr_contact:'9067128923',
+  company_name:'',
+  email:'',
+  company_website:'',
+  company_type:'',
+  company_location:'',
+  company_description:'',
+  company_hr:'',
+  company_hr_email:'',
+  password:'',
+  company_hr_contact:'',
   role:'Company'
   
 
 })
 const student_register_form = reactive({
-  name: 'gurshan',
+  name: '',
   gender: 'Male',
   age: '20',
-  contact: '2907814567',
-  state: 'punjba',
-  city: 'mukerian',
-  pin: '123456',
-  roll_number: '33455',
-  experience:'3',
-  cgpa: '8.6',
-  branch: 'mechinal',
-  batch:'2424',
-  user_name: 'sharan',
-  email: 'sharan@gmail.com',
+  contact: '',
+  state: '',
+  city: '',
+  pin: '',
+  roll_number: '',
+  experience: '0',
+  cgpa: '',
+  branch: '',
+  batch:'',
+  user_name: '',
+  email: '',
   password: '123456',
-  github_link: 'hello',
-  linkdln_link: 'time',
+  github_link: '',
+  linkdln_link: '',
   role:'Student'
 });
 
@@ -277,22 +260,24 @@ async function handle_register(){
   try{
     if(role.value == 'Student'){
       const response = await auth.register(student_register_form);
-      alert.status_code=response.data.status_code;
-      alert.message=response.data.message;
-      if(response.data.status_code == 0 ){
+      alert.status_code=response.status_code;
+      alert.message=response.message;
+      if(response.status_code == 0 ){
         router.push({name:'login',query:{registered:true,role:'Student'}});
       }
     }else{
       const response = await auth.register(company_register_form);
-      console.log(response.data);
-      alert.status_code=response.data.status_code;
-      alert.message=response.data.message;
-      if(response.data.status_code == 0 ){
+      console.log(response);
+      alert.status_code=response.status_code;
+      alert.message=response.message;
+      if(response.status_code == 0 ){
         router.push({name:'login',query:{registered:true,role:'Company'}});
       }
       
     };
   }catch(error){
+    alert.status_code=1;
+    alert.message=error.message || 'Registration failed. Please try again.';
     console.log(error);
   }finally{
     isloading.value=false
@@ -301,13 +286,13 @@ async function handle_register(){
 
 function reset(){
   console.log('action is getting performed')
-  alert.status_code=ref(null);
-  alert.message=ref(null);
+  alert.status_code='';
+  alert.message='';
   return;
 }
 </script>
 
-<style>
+<style scoped>
 * {
   margin: 0;
   padding: 0;
@@ -327,7 +312,7 @@ function reset(){
 }
 
 .login-card {
-  height: 500px;
+  height: 550px;
   width: 850px;
   display: flex;
   background-color: white;

@@ -26,7 +26,7 @@
 </template>
 
 
-<style>
+<style scoped>
        
 * {
     margin: 0;
@@ -35,7 +35,7 @@
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-body {
+.body {
     background-color:  #f8fafc;
     height: 100vh;
     width: 100vw;

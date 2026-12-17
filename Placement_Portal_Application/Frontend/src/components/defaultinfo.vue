@@ -94,11 +94,11 @@
               <div class="user-cell">
                 
                 <span v-show="key_ != 'Verified' && key_ != 'id'">
-                  <span @click="$emit('openupper',{'info':company,'tab':record_for})" class="verified pointer" v-if="key_ == 'Company Name' && company['Verified'] == 1">
+                  <span @click="$emit('openupper',{'info':company,'tab':record_for})" class="verified pointer" v-if="key_ == 'Company Name' && Boolean(company['Verified'])">
 
                     {{ company['Company Name'] }}
                   </span>
-                  <span  @click="$emit('openupper',{'info':company,'tab':record_for})" class="unverified pointer" v-if="key_ == 'Company Name' && company['Verified'] == 0">
+                  <span  @click="$emit('openupper',{'info':company,'tab':record_for})" class="unverified pointer" v-if="key_ == 'Company Name' && !Boolean(company['Verified'])">
 
                     {{ company['Company Name'] }}
 
@@ -227,6 +227,85 @@
 
 
   
+
+  <main v-if="record_for == 'Application'" class="main-viewport">
+    <div class="table-controls">
+      <div class="control-left">
+        <h2 class="section-title">Application Records</h2>
+        <p class="section-subtitle">Review all placement applications</p>
+      </div>
+      <div class="control-right">
+        <button @click="download_data()" class="btn-download">
+           <img src="/src/assets/icons/download.svg">
+          Export CSV
+        </button>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table class="student-table">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Company</th>
+            <th>Drive Title</th>
+            <th>Job Type</th>
+            <th>CGPA</th>
+            <th>Contact</th>
+            <th>Applied Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="application in record" :key="application.id">
+            <td>
+              <div class="user-cell">
+                {{ application['Student Name'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell">
+                {{ application['Company Name'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell">
+                {{ application['Title'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell">
+                {{ application['Job Type'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell">
+                {{ application['CGPA'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell">
+                {{ application['Contact'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell">
+                {{ application['Applied Date'] }}
+              </div>
+            </td>
+            <td>
+              <div class="user-cell">
+                <span :class="['status-badge', statusClass(application['Status'])]">
+                  {{ application['Status'] }}
+                </span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
 </template>
 <script setup>
 import { defineProps,defineEmits, computed } from 'vue';
@@ -252,7 +331,14 @@ const table_keys = computed(() => {
   return [];
 })
 
-
+const statusClass = (status) => {
+  switch (status) {
+    case 'accepted': return 'accepted'
+    case 'shortlist': return 'shortlist'
+    case 'reject': return 'rejected'
+    default: return 'pending'
+  }
+}
 </script>
 <style>
 .main-viewport {
@@ -565,4 +651,32 @@ const table_keys = computed(() => {
 
 }
 
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.status-badge.accepted {
+  background: var(--green-100);
+  color: var(--green-700);
+}
+.status-badge.shortlist {
+  background: var(--amber-100);
+  color: var(--amber-700);
+}
+.status-badge.rejected {
+  background: var(--red-100);
+  color: var(--red-700);
+}
+.status-badge.pending {
+  background: var(--slate-100);
+  color: var(--slate-600);
+}
 </style>

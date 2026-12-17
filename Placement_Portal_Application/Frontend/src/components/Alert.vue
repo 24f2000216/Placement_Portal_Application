@@ -1,79 +1,105 @@
 <template>
-    <div class="alert" :style="{backgroundColor:bgc}">
-        <span class="alert-message" :style="{color:textc}">
-            <div v-show="alert.status_code == 0" class="succes">
-                {{ alert.message }}
-            </div>
-            <div v-show="alert.status_code == 1" class="error">
-                {{ alert.message }}
-            </div>
-        </span>
-        <button class="btn"  @click="$emit('reset')">
-            <img :src="cross" class="icon">
-               
-            </img>
-        </button>
+  <Transition name="alert">
+    <div
+      v-if="alert && alert.message"
+      class="alert"
+      :class="alert.status_code == 0 ? 'alert-success' : 'alert-error'"
+      role="status"
+    >
+      <span class="indicator" aria-hidden="true"></span>
+      <p>{{ alert.message }}</p>
+      <button type="button" aria-label="Dismiss message" @click="$emit('reset')">×</button>
     </div>
-
+  </Transition>
 </template>
+
 <script setup>
+import { defineProps } from 'vue'
 
-import { defineProps,computed } from 'vue';
-const cross = '/src/assets/icons/x.svg';
-const props=defineProps({
-    alert :{
-        type:Object,
-        required:true
-    }
-});
-const bgc = computed(() =>{
-    if(props.alert.status_code == 0){
-        return '#effff1';
-    }else{
-        return '#fff5f5';
-    };
-});
-const textc = computed(() => {
-    if(props.alert.status_code == 0){
-        return '#00802f';
-    }else{
-        return '#db0000';
-    };
-});
+defineProps({
+  alert: {
+    type: Object,
+    required: true,
+  },
+})
 </script>
-<style>
-.alert{
-    width:90%;
-    height:40px;
-    margin:30px;
-    background-color: white;
-    display: flex;
-    justify-content: space-between;
-    padding:5px;
-    border-radius: 10px;
 
-    
-}
-.alert-message{
-    margin-left: 15px;
-    
-    text-align: center;
-    font-weight:400;
-    font-size: large;
-     font-family: 'Segoe UI', Roboto, sans-serif;
-    width:93%;
-    border-radius: 10px;
-
-
-}
-.btn{
-    background: transparent;
-    border: none;
-    cursor: pointer;
-
-}
-.icon{
-    width: 2rem;
+<style scoped>
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--slate-200);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
 }
 
+.alert p {
+  flex: 1;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.alert button {
+  border: none;
+  background: transparent;
+  color: var(--slate-400);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.alert button:hover {
+  color: var(--slate-700);
+}
+
+.indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.alert-success {
+  background: var(--green-50);
+  border-color: var(--green-100);
+}
+
+.alert-success p {
+  color: var(--green-700);
+}
+
+.alert-success .indicator {
+  background: var(--green-600);
+}
+
+.alert-error {
+  background: var(--red-50);
+  border-color: var(--red-100);
+}
+
+.alert-error p {
+  color: var(--red-700);
+}
+
+.alert-error .indicator {
+  background: var(--red-600);
+}
+
+.alert-enter-active,
+.alert-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.alert-enter-from,
+.alert-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
 </style>

@@ -1,5 +1,91 @@
 <template >
-    <div v-if="current == 'Student' && show == true"  class="cards">
+    <div v-if="current == 'Dashboard' && show == true" class="cards">
+        <div class="cards-left">
+            <div class="card primary" v-if="role === 'Admin' || !role">
+                <div class="box">
+                    <p class="label">Total Students</p>
+                    <h2 class="box-1">{{ cards['Total Students'] }}</h2>
+                    <span class="box-2">Students Registered With Us</span>
+                </div>
+                <div class="icon-box">
+                    <img src="/src/assets/icons/tv-minimal.svg">
+                </div>
+            </div>
+            <div class="card warning" v-if="role === 'Admin' || !role">
+                <div class="box">
+                    <p class="label">Total Companies</p>
+                    <h2 class="box-1">{{ cards['Total Companies'] }}</h2>
+                    <span class="box-2">Companies Registered With Us</span>
+                </div>
+                <div class="icon-box">
+                    <img src="/src/assets/icons/database.svg">
+                </div>
+            </div>
+        </div>
+        <div class="cards-right">
+            <div class="card success" v-if="role === 'Admin' || !role">
+                <div class="box">
+                    <p class="label">Total Drives</p>
+                    <h2 class="box-1">{{ cards['Total Drives'] }}</h2>
+                    <span class="box-2">Placement Drives Listed</span>
+                </div>
+                <div class="icon-box">
+                    <img src="/src/assets/icons/chart.svg">
+                </div>
+            </div>
+            <div class="card info" v-if="role === 'Admin' || !role">
+                <div class="box">
+                    <p class="label">Total Applications</p>
+                    <h2 class="box-1">{{ cards['Total Applications'] }}</h2>
+                    <span class="box-2">Applications Submitted</span>
+                </div>
+                <div class="icon-box">
+                    <img src="/src/assets/icons/check-check.svg">
+                </div>
+            </div>
+            <div class="card success" v-if="role === 'Company'">
+                <div class="box">
+                    <p class="label">Total Drives</p>
+                    <h2 class="box-1">{{ cards['Total Drives'] }}</h2>
+                    <span class="box-2">Drives Published By You</span>
+                </div>
+                <div class="icon-box">
+                    <img src="/src/assets/icons/tv-minimal.svg">
+                </div>
+            </div>
+            <div class="card warning" v-if="role === 'Company'">
+                <div class="box">
+                    <p class="label">Total Applications</p>
+                    <h2 class="box-1">{{ cards['Total Applications'] }}</h2>
+                    <span class="box-2">Applications Received</span>
+                </div>
+                <div class="icon-box">
+                    <img src="/src/assets/icons/database.svg">
+                </div>
+            </div>
+            <div class="card info" v-if="role === 'Student'">
+                <div class="box">
+                    <p class="label">Total Companies</p>
+                    <h2 class="box-1">{{ cards['Total Companies'] }}</h2>
+                    <span class="box-2">Verified Companies</span>
+                </div>
+                <div class="icon-box">
+                    <img src="/src/assets/icons/building-2.svg">
+                </div>
+            </div>
+            <div class="card primary" v-if="role === 'Student'">
+                <div class="box">
+                    <p class="label">Total Drives</p>
+                    <h2 class="box-1">{{ cards['Total Drive'] }}</h2>
+                    <span class="box-2">Drives You Can Apply To</span>
+                </div>
+                <div class="icon-box">
+                    <img src="/src/assets/icons/graduation-cap.svg">
+                </div>
+            </div>
+        </div>
+    </div>
+<div v-if="current == 'Student' && show == true"  class="cards">
         <div class="cards-left">
             <div class="card primary">
                 <div class="box">
@@ -41,7 +127,7 @@
             <div class="card info">
                 <div class="box">
                     <p class="label">Above 9 CGPA</p>
-                    <h2 class="box-1">{{ cards['Above 9 CGPS'] }}</h2>
+                    <h2 class="box-1">{{ cards['Above 9 CGPA'] }}</h2>
                     <span class="box-2">Topper Till Now</span>
                 </div>
                 <div class="icon-box">
@@ -150,8 +236,8 @@
             <div class="card info">
                 <div class="box">
                     <p class="label">Required Higher CGPA</p>
-                    <h2 class="box-1">{{ cards['Higgher CGPA'] }}</h2>
-                    <span class="box-2">Placement Frive Required CGPA 9.0 or Above</span>
+                    <h2 class="box-1">{{ cards['Higher CGPA'] }}</h2>
+                    <span class="box-2">Placement Drive Required CGPA 9.0 or Above</span>
                 </div>
                 <div class="icon-box">
                    <img src="/src/assets/icons/check-check.svg">
@@ -286,6 +372,10 @@ const props = defineProps({
     current: {
         type: String,
         required: true
+    },
+    role: {
+        type: String,
+        default: ''
     }
 })
 const show=computed(() =>{

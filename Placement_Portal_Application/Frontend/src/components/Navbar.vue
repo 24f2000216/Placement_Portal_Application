@@ -1,164 +1,237 @@
 <template>
-  <header class="navbar-container">
-    <div class="nav-left">
-      <h1 class="page-title">Welcome</h1>
-      <span class="box-1">Thanks For Connecting With us</span>
-    </div>
-
-    
-
-    <div class="nav-right">
-      <div class="nav-center">
-      <div class="search">
-        <select v-if="role == 'Admin'" v-model="search_key" class="select">
-          <option value="Student">Student</option>
-          <option vlaue="Company">Company</option>
-          <option value="Drive">Drive</option>
-          <option value="Application">Application</option>
-        </select>
-
-        <select v-if="role == 'Company'" v-model="search_key" class="select">
-          <option value="Drive">Drive</option>
-          <option value="Application">Application</option>
-        </select>
-
-        <select v-if="role == 'Studnet'" v-model="search_key" class="select">
-          <option value="Application">Application</option>
-        </select>
-        
-        <input v-model="search" type="text" placeholder="Search for drives, companies..." class="search-input">
-        <button @click="searching" class="btn">
-          <img src="/src/assets/icons/search.svg">
-        </button>
+  <header class="navbar">
+    <div class="navbar-left">
+      <button
+        type="button"
+        class="menu-button"
+        aria-label="Toggle navigation"
+        @click="$emit('toggle-sidebar')"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <div>
+        <h1>Welcome back, {{ displayName }}</h1>
+        <p>{{ roleLabel }}</p>
       </div>
     </div>
-     
 
-     
-      
-    </div>
+    <form class="search" role="search" @submit.prevent="searching">
+      <select v-model="search_key" aria-label="Search category">
+        <option v-for="option in searchOptions" :key="option.value" :value="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+      <input
+        v-model.trim="search"
+        type="search"
+        :placeholder="placeholder"
+        aria-label="Search query"
+      />
+      <button type="submit" class="search-button" aria-label="Search">
+        <img :src="icons.search" alt="" />
+      </button>
+    </form>
   </header>
 </template>
+
 <script setup>
-import {ref,defineEmits,defineProps} from 'vue'
-const search_key=ref('');
-const search=ref('');
-const props=defineProps({
-  role:{
-    type:String,
-    required:true,
-  }
+import { computed, ref, watch } from 'vue'
+import { icons } from '@/assets/icons'
+
+const props = defineProps({
+  role: { type: String, required: true },
+  user_name: { type: String, default: '' },
 })
-const emit = defineEmits(['dosearch']);
 
+const emit = defineEmits(['dosearch', 'toggle-sidebar'])
 
-function searching(){
-  if(search){
-    emit('dosearch',{'search_key':search_key.value,"key":search.value})
-  };
+const optionsByRole = {
+  Admin: [
+    { value: 'Student', label: 'Student' },
+    { value: 'Company', label: 'Company' },
+    { value: 'Drive', label: 'Drive' },
+    { value: 'Application', label: 'Application' },
+  ],
+  Company: [
+    { value: 'Drive', label: 'Drive' },
+    { value: 'Application', label: 'Application' },
+  ],
+  Student: [{ value: 'Application', label: 'Application' }],
+}
+
+const searchOptions = computed(() => optionsByRole[props.role] || [])
+const defaultKey = computed(() => searchOptions.value[0]?.value || '')
+
+const search_key = ref(defaultKey.value)
+const search = ref('')
+
+watch(
+  defaultKey,
+  (value) => {
+    search_key.value = value
+  },
+  { immediate: true },
+)
+
+const displayName = computed(() => {
+  if (!props.user_name) return 'there'
+  return props.user_name.split(' ')[0]
+})
+
+const roleLabel = computed(() => {
+  if (props.role === 'Admin') return 'Placement cell overview'
+  if (props.role === 'Company') return 'Recruiter workspace'
+  return 'Student workspace'
+})
+
+const placeholder = computed(() => {
+  if (props.role === 'Student') return 'Search by application id'
+  if (search_key.value === 'Application') return 'Search by application id'
+  return 'Search records'
+})
+
+function searching() {
+  if (!search.value) return
+  emit('dosearch', { search_key: search_key.value, key: search.value })
 }
 </script>
+
 <style scoped>
-.navbar-container {
-  height: 80px;
-  width:100%;
-  background-color: #ffffff;
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 15px;
-  border-bottom: 1px solid #f1f5f9;
-  position:sticky;
-  top:0px;
-  margin-bottom: 10px;;
+  gap: 18px;
+  padding: 16px 26px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--slate-200);
 }
 
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
 
-.page-title {
-  font-size: 1.5rem;
+h1 {
+  font-size: 1.12rem;
   font-weight: 700;
-  color: #1e293b;
-  margin: 0;
+  color: var(--slate-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.box-1 {
-  font-size: 0.85rem;
-  color: #94a3b8;
+.navbar-left p {
+  font-size: 0.78rem;
+  color: var(--slate-500);
+  margin-top: 2px;
+}
+
+.menu-button {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--slate-200);
+  background: #fff;
+  border-radius: 10px;
+  padding: 9px 10px;
+  cursor: pointer;
+}
+
+.menu-button span {
   display: block;
-}
-
-
-.nav-center {
-  flex: 1;
-  max-width: 400px;
-  margin: 0 40px;
+  width: 17px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--slate-600);
 }
 
 .search {
-  position: relative;
   display: flex;
   align-items: center;
-  outline: black;
-  justify-content: space-between;
-
-}
-
-input{
-  border: none;
-}
-.btn{
-  cursor: pointer;
-  background-color: transparent;
-  border: none;
-}
-.select{
-  background-color: white;
-  cursor: pointer;
-  outline: none;
-  padding:8px;
-  color: grey;
-  margin-left: 5px;
-}
-.search-input {
+  gap: 4px;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 13px;
+  padding: 4px;
+  max-width: 430px;
   width: 100%;
-  padding: 12px 16px 12px 16px;
-  
-  border-radius: 12px;
-  font-size: 0.9rem;
-  transition: all 0.2s ease;
-  background-color: transparent;
 }
 
-.search-input:focus {
-  outline: none;
-  border-color: #4f46e5;
-  background-color: #ffffff;
-  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.05);
-}
-
-
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.icon-btn {
-  background: none;
+.search select {
   border: none;
-  color: #64748b;
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--slate-600);
+  padding: 8px 6px;
   cursor: pointer;
-  position: relative;
-  padding: 8px;
+  outline: none;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  font-size: 0.86rem;
+  color: var(--slate-700);
+  outline: none;
+}
+
+.search-button {
+  border: none;
+  background: var(--brand-600);
   border-radius: 10px;
-  transition: background 0.2s;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.18s ease;
 }
 
-.icon-btn:hover {
-  background-color: #f1f5f9;
-  color: #4f46e5;
+.search-button:hover {
+  background: var(--brand-700);
 }
 
+.search-button img {
+  width: 16px;
+  height: 16px;
+  filter: invert(100%);
+}
 
+@media (max-width: 900px) {
+  .menu-button {
+    display: flex;
+  }
 
+  .navbar {
+    padding: 14px 16px;
+  }
+
+  .search {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 680px) {
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .search {
+    max-width: none;
+  }
+}
 </style>

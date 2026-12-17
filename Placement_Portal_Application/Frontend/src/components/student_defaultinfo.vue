@@ -1,10 +1,10 @@
 <template>
-  <main v-if="record_for == 'drive'  && !record.length">
+  <main v-if="record_for == 'drive' && !record.length">
    <span class="section-title">Drive's Are Not Currently Available</span><hr>
    <span class="section-subtitle">Please try Again Later</span>
 
-  </main>
-  <main v-if="record_for == 'drive' && record.length" class="main-viewport">
+   </main>
+   <main v-if="record_for == 'drive' && record.length" class="main-viewport">
 
 
     <div class="table-controls">
@@ -34,13 +34,10 @@
           <tr v-for="drive in record">
             <td>
               <div class="user-cell">
-                <div  class="user-cell">
-                
                 <span @click="$emit('openupper',{'info':drive,'tab':record_for})">
                 <button class="btn"> {{ drive['Title'] }}</button>
                 </span>
 
-              </div> 
               </div>
             </td>
             <td>
@@ -77,17 +74,15 @@
         </tbody>
       </table>
     </div>
-
-   
+  
   </main>
-   <main v-if="record_for == 'applicatioon'  && !record.length">
+   <main v-if="record_for == 'application' && !record.length">
    <span class="section-title">No Application Record</span><hr>
    <span class="section-subtitle">Please Apply For Application First</span>
 
-  </main>
+   </main>
 
    <main v-if="record_for == 'application' && record.length" class="main-viewport">
-
 
     <div class="table-controls">
       <div class="control-left">
@@ -115,66 +110,63 @@
             <th>Deadline</th>
             <th>Status</th>
 
-
           </tr>
         </thead>
         <tbody>
-          <tr v-for="drive in record">
+          <tr v-for="application in record">
             <td>
               <div class="user-cell">
-                {{ drive['Title'] }}
+                {{ application['Title'] }}
               </div>
             </td>
             <td>
               <div class="user-cell">
-                {{ drive['Job Type'] }}
+                {{ application['Job Type'] }}
               </div>
             </td>
             <td>
               <div class="user-cell">
-                {{ drive['Location'] }}
+                {{ application['Location'] }}
               </div>
             </td>
             <td>
               <div class="user-cell">
-                {{ drive['Salary'] }}
+                {{ application['Salary'] }}
               </div>
             </td>
             <td>
               <div class="user-cell">
-                {{ drive['Skill Required'] }}
+                {{ application['Skill Required'] }}
               </div>
             </td>
             <td>
               <div class="user-cell">
-                {{ drive['Eligibility CGPA'] }}
+                {{ application['Eligibility CGPA'] }}
               </div>
             </td>
             <td>
               <div class="user-cell">
-                {{ drive['Deadline'] }}
+                {{ application['Deadline'] }}
               </div>
             </td>
-
 
             <td>
             <div class="user-cell">
-              <span class="pending_" v-if="drive['Status'] == 'pending' ">
+              <span class="pending_" v-if="application['Status'] == 'pending' ">
                     
-                      Pending
+                       Pending
                    
-                  </span>
-                  <span class="shortlist" v-if="drive['Status'] == 'shortlist'">
-                    
-                      Selected
-                  </span>
-                  <span class="accepted" v-if="drive['Status'] == 'accepted'">
-                    Accepted
-                  </span>
-                  <span class="rejected_" v-if="drive['Status'] == 'reject'">
-                    Rejected
-
-                  </span>
+                   </span>
+                   <span class="shortlist" v-if="application['Status'] == 'shortlist'">
+                     
+                       Selected
+                   </span>
+                   <span class="accepted" v-if="application['Status'] == 'accepted'">
+                     Accepted
+                   </span>
+                   <span class="rejected_" v-if="application['Status'] == 'reject'">
+                     Rejected
+                   </span>
 
             </div>
             </td> 
@@ -183,10 +175,6 @@
       </table>
     </div>
   </main>
-
-
-
-
 
 
 </template>
@@ -201,15 +189,12 @@ const props = defineProps({
     type: String,
     required: true
   }
-
 });
-const emit = defineEmits([ 'apply','openupper', 'download',]);
-function download_data() {
-  emit('download', props.record_for)
+const emit= defineEmits(['apply','openupper', 'download',]);
+
+function download_data(){
+  emit('download',props.record_for)
 }
-
-
-
 </script>
 <style >
 .main-viewport {
@@ -266,7 +251,7 @@ function download_data() {
   top: 0;
   background-color: white;
   padding-bottom: 15px;
-  z-index: 200;
+  z-index:200;
 }
 
 .table-container {
@@ -275,14 +260,13 @@ function download_data() {
   border: 1px solid #edf2f7;
   overflow: hidden;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
-  width: 100%;
+  width:100%;
 }
 
 .student-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-
 
 
 }
@@ -303,9 +287,9 @@ function download_data() {
   font-size: 0.9rem;
   color: #334155;
   border-bottom: 1px solid #f1f5f9;
+
+
 }
-
-
 
 
 .user-cell {
@@ -336,6 +320,7 @@ function download_data() {
   font-weight: 600;
 }
 
+
 .badge {
   padding: 4px 10px;
   border-radius: 20px;
@@ -343,10 +328,12 @@ function download_data() {
   font-weight: 600;
 }
 
+
 .status-active {
   background: #dcfce7;
   color: #166534;
 }
+
 
 .status-blocked {
   background: #fee2e2;
@@ -363,6 +350,8 @@ function download_data() {
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s;
+
+
 }
 
 .btn-block:hover {
@@ -374,25 +363,19 @@ function download_data() {
   text-align: right;
 }
 
+
 .text-mono {
   font-family: monospace;
   color: #64748b;
 }
+
 
 .block {
   background-color: #fee2e2;
   color: #dc2626;
   border: 1px solid #fecaca;
 
-}
 
-.btn {
-  height: 2rem;
-  width: 4rem;
-  border-radius: 20%;
-  cursor: pointer;
-  border: none;
-  background-color: transparent;
 }
 
 .block:hover {
@@ -404,84 +387,111 @@ function download_data() {
 
 }
 
+
 .unblock {
   background-color: #f0fdf4;
   color: #16a34a;
   border: 1px solid #bbf7d0;
 }
 
+
 .unblock:hover {
   background-color: #16a34a;
   color: white;
   box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
   transform: translateY(-2px);
+
+
 }
 
-.verified {
+
+.verified{
   position: relative;
 
+
 }
 
-.verified::before {
-  content: '';
+
+.verified::before{
+  content:'';
   position: absolute;
-  top: -15px;
-  left: -10px;
-  height: 0.5rem;
-  width: 0.5rem;
-  background-color: yellowgreen;
+  top:-15px;
+  left:-10px;
+  height:0.5rem;
+  width:0.5rem;
+  background-color:yellowgreen;
   border-radius: 50%;
 
+
 }
+
 
 .unverified {
   position: relative;
 
+
 }
 
+
 .unverified::before {
-  content: '';
+  content:'';
   position: absolute;
-  top: -15px;
-  left: -10px;
-  height: 0.5rem;
-  width: 0.5rem;
+  top:-15px;
+  left:-10px;
+  height:0.5rem;
+  width:0.5rem;
   background-color: red;
   border-radius: 50%;
 
+
 }
 
-.pointer {
+
+.pointer{
   background-color: transparent;
   border: none;
   cursor: pointer;
 
+
 }
 
-.verify {
+
+.verify{
   border: none;
   transition: background-color 0.9s ease-out;
   transition: transform 0.9s ease-out;
   color: #fff;
   background-color: rgba(89, 89, 235, 0.623);
+
+
 }
 
-.view {
+
+.view{
   border: none;
   transition: background-color 0.9s ease-out;
   transition: transform 0.9s ease-out;
+
+
 }
 
-.verify:hover {
+
+.verify:hover{
     background-color: rgba(70, 70, 233, 0.73);
   color: white;
 
+
 }
 
-.view:hover {
+
+.view:hover{
   background-color: blue;
   color: white;
+
+
 }
+
+
 .pending_{
   background-color: rgba(70, 70, 233, 0.509);
   transform: scale(1.01);
@@ -489,40 +499,55 @@ function download_data() {
   border-radius: 10px;
   font-family: monospace;
   color: white;
+
+
 }
 .pending_:hover{
   background-color: rgba(70, 70, 233, 0.623);
   
- 
 
 }
+
+
 .shortlist{
-  background-color: rgb(178, 239, 86);
+  background-color: var(--amber-100);
+  color: var(--amber-700);
   padding:5px;
   border-radius: 10px;
   font-family: monospace;
   color: white;
+
+
 }
+
+
 .accepted{
   background-color: rgb(50, 190, 85);
   padding:5px;
   border-radius: 10px;
   font-family: monospace;
   color: white;
+
+
 }
 .accepted:hover{
    background-color: rgb(58, 215, 97);
 
+
 }
+
 .rejected_{
   background-color: rgb(237, 144, 144);
   padding:5px;
   border-radius: 10px;
   font-family: monospace;
   color: white;
+
+
 }
 .rejected_:hover{
   background-color: rgb(240, 129, 129);
+
 
 }
 </style>
